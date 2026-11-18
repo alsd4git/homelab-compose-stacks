@@ -50,6 +50,8 @@ services:
       - 8080 # Web UI (internal, for reverse proxy or internal access)
     environment:
       - TZ=UTC
+      - PUID=1000
+      - PGID=1000
     volumes:
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/medialyze/config:/config
       - ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}:/media:ro
