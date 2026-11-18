@@ -293,12 +293,11 @@ services:
       - DJANGO_DEBUG=false
       - DJANGO_DB_DIR=/app/data
       - DJANGO_SECRET_KEY=${VIBRAVID_DJANGO_SECRET_KEY:?VIBRAVID_DJANGO_SECRET_KEY must be set}
-      # Leave PUID/PGID unset: VibraVid otherwise recursively chowns /app/Video
-      # on startup. Existing media ownership must match its built-in UID/GID 1000.
+      # Use the built-in appuser. Setting either ID triggers a recursive chown of /app/Video.
       - TZ=Europe/Rome
       - VIBRAVID_OUTPUT_ROOT=/app/Video
       # Required when the UI is served through the HTTPS NPM proxy host.
-      - ALLOWED_HOSTS=${VIBRAVID_PUBLIC_HOST:?VIBRAVID_PUBLIC_HOST must be set},localhost,127.0.0.1
+      - ALLOWED_HOSTS=${VIBRAVID_PUBLIC_HOST:?VIBRAVID_PUBLIC_HOST must be set},localhost,127.0.0.1,vibravid
       - CSRF_TRUSTED_ORIGINS=https://${VIBRAVID_PUBLIC_HOST:?VIBRAVID_PUBLIC_HOST must be set}
       - USE_X_FORWARDED_HOST=true
       - SECURE_PROXY_SSL_HEADER_ENABLED=true
@@ -322,6 +321,8 @@ services:
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/vibravid/logs:/app/logs
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/vibravid/config:/app/Conf
       - ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}:/app/Video
+      # ARR returns paths under /media; keep them accessible alongside manual output.
+      - ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}:/media
     networks:
       - media_network
       - npm_network

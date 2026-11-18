@@ -88,9 +88,9 @@ This stack requires a `.env` file for configuration. A complete and recommended 
 
 > **VibraVid automation note:** configure the intended ARR tag whitelists before
 > enabling polling and adding Sonarr/Radarr webhooks. These private application
-> settings are not supplied by the Compose template. PUID/PGID remain unset to
-> avoid recursively changing ownership of the media tree during startup; its
-> built-in application user uses UID/GID 1000.
+> settings are not supplied by the Compose template. VibraVid uses its built-in user (UID 1000).
+> Set media ownership accordingly. Setting either PUID or PGID makes the stock
+> entrypoint recursively change ownership of /app/Video at startup.
 
 > **Homepage note:** the common media compose template does not deploy Homepage. Use
 > the global dashboard in the monitoring stack; a host-specific media stack can add Homepage
