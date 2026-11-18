@@ -48,6 +48,7 @@ services:
       MARIADB_DATABASE: ${ROMM_DB_NAME}
       MARIADB_USER: ${ROMM_DB_USER}
       MARIADB_PASSWORD: ${ROMM_DB_PASSWORD}
+      MARIADB_AUTO_UPGRADE: "1"
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:

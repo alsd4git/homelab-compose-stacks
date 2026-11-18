@@ -44,7 +44,10 @@ Key variables:
 
 RomM follows the upstream `latest` tag. Back up its data and review upstream
 release notes before redeploying. MariaDB also follows the `latest` tag used by
-the official example.
+the official example. `MARIADB_AUTO_UPGRADE=1` lets the image entrypoint update
+MariaDB system tables when the installed server requires it. The entrypoint
+keeps its default system-database backup before an upgrade. This does not
+replace backups of the application database. See the [MariaDB image documentation](https://mariadb.com/docs/server/server-management/automated-mariadb-deployment-and-administration/docker-and-mariadb/mariadb-server-docker-official-image-environment-variables).
 
 ## Usage
 
@@ -81,8 +84,7 @@ to one entry per container; this stack does not enable streaming, so no
 streaming migration is needed here.
 
 This migration applies when upgrading from an older configuration, including
-when moving directly to 5.4.0. The base Compose file uses `latest`; only the
-optional 5.4.0 library-fixes override below pins an upstream image digest.
+when moving directly to 5.4.0. The Compose file uses the official `latest` image.
 
 ## Security Notes
 
@@ -95,37 +97,6 @@ optional 5.4.0 library-fixes override below pins an upstream image digest.
 - [RomM Documentation](https://docs.romm.app/)
 
 ## Updates
-
-### Local fixes for RomM 5.4.0
-
-The optional library-fixes image closes SQLAlchemy connection pools before
-an RQ child process exits. Without it, successful jobs can increment MariaDB's
-`Aborted_clients` counter and log "Got an error reading communication packets".
-This corrects connection shutdown rather than suppressing database warnings.
-It also reads CIA title IDs from their matching ticket and TMD, uses sigil's
-raw-CD reader for PS2 BIN/CUE files, and recognizes sigil's typed "not found"
-errors. Other formats continue through the bundled sigil implementation.
-
-Build and select it with the override:
-
-```bash
-docker compose -f compose.yaml -f compose.library-fixes.yaml build romm
-docker compose -f compose.yaml -f compose.library-fixes.yaml up -d romm
-```
-
-For an image-only Portainer stack, build the image on its Docker host first,
-then use `image: local/romm:5.4.0-library-fixes` and `pull_policy: never` for
-RomM. Keep all existing environment variables, mounts and networks.
-The Dockerfile pins the upstream image digest, and the patch checks the exact
-worker and adapter sources. Review or remove the patches when upgrading
-beyond 5.4.0. This local image needs to be built on each deployment host;
-it is not published to a registry.
-
-These patches are experimental. The PS2 reader calls internal sigil native
-symbols, so the fixed image digest and source checks must remain in place.
-Before deployment, validate the image build and extraction against known CIA
-and PS2 BIN/CUE samples, including invalid inputs. Compose validation alone
-does not verify native compatibility or title ID correctness.
 
 ### Standard upstream updates
 
