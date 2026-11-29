@@ -190,7 +190,7 @@ services:
 
   qbittorrent:
     # Pin the qBittorrent release while accepting LinuxServer image rebuilds for it.
-    image: linuxserver/qbittorrent:5.2.3
+    image: linuxserver/qbittorrent:5.3.1
     container_name: qbittorrent
     restart: always
     ports:
@@ -219,7 +219,7 @@ services:
       - npm_network
 
   qbit-manage:
-    image: ghcr.io/stuffanthings/qbit_manage:latest
+    image: ghcr.io/stuffanthings/qbit_manage:v5.0.0
     container_name: qbit-manage
     restart: unless-stopped
     depends_on:
@@ -259,7 +259,13 @@ services:
         target: /downloads
         bind:
           create_host_path: false
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/qbittorrent/config:/qbittorrent:ro
+      # Mount the LinuxServer profile so /qbittorrent/BT_backup resolves to the live session.
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/qbittorrent/config/qBittorrent
+        target: /qbittorrent
+        read_only: true
+        bind:
+          create_host_path: false
     networks:
       - media_network
       - npm_network

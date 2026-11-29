@@ -80,6 +80,11 @@ This stack requires a `.env` file for configuration. A complete and recommended 
 
 > **qBittorrent preferences note:** the reviewed non-secret desired state lives in [`qbittorrent/qBittorrent.conf.example`](qbittorrent/qBittorrent.conf.example). It is a reference applied through the Web UI/API, not a replacement for the private runtime configuration.
 
+qbit_manage 5 requires a separate Web UI login. On first start, read the generated
+password from `qbm_initial_password.txt` in the private qbit_manage config directory.
+Use `/api/health` for anonymous health checks. Other API requests require authentication.
+See the [upgrade guide](https://github.com/StuffAnThings/qbit_manage/wiki/Security#upgrading-to-50).
+
 > **AW Downloader notifications note:** configure Telegram through the AW Downloader UI's Notifications page using its Apprise destination. Enable both `Download Completato` and `Download Fallito`; the destination URL contains the bot credentials and is stored only in AW Downloader's private runtime database.
 
 > **Byparr note:** The stack follows `latest`, as deployed in Portainer. The compose file sets resource limits and disables the image healthcheck because `/health` starts a browser workload. `/docs` is a lightweight readiness probe. Check challenge solving separately after image updates.
@@ -121,8 +126,8 @@ This stack requires a `.env` file for configuration. A complete and recommended 
 | Jellyfin         | `linuxserver/jellyfin:latest`                |
 | Seerr            | `ghcr.io/seerr-team/seerr:latest`             |
 | Prowlarr         | `linuxserver/prowlarr:latest`                |
-| qBittorrent      | `linuxserver/qbittorrent:5.2.3`               |
-| qbit_manage      | `ghcr.io/stuffanthings/qbit_manage:latest`    |
+| qBittorrent      | `linuxserver/qbittorrent:5.3.1`               |
+| qbit_manage      | `ghcr.io/stuffanthings/qbit_manage:v5.0.0`    |
 | Radarr           | `linuxserver/radarr:latest`                  |
 | Sonarr           | `linuxserver/sonarr:latest`                  |
 
@@ -132,7 +137,7 @@ This stack requires a `.env` file for configuration. A complete and recommended 
 
    ```bash
    # Create required directories
-   mkdir -p ${DOCKER_DATA_BASEFOLDER}/{sonarr,radarr,prowlarr,jellyfin,jellyseerr,qbittorrent,qbit-manage,aw-downloader,cinerr,medialyze,recyclarr,vibravid}
+   mkdir -p ${DOCKER_DATA_BASEFOLDER}/{sonarr,radarr,prowlarr,jellyfin,jellyseerr,qbittorrent/config/qBittorrent,qbit-manage,aw-downloader,cinerr,medialyze,recyclarr,vibravid}
    mkdir -p ${DOCKER_MEDIA_BASEFOLDER}/{tvseries,anime,movies,downloads}
    ```
 
