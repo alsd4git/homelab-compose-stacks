@@ -117,7 +117,7 @@ See the [upgrade guide](https://github.com/StuffAnThings/qbit_manage/wiki/Securi
 | ---------------- | -------------------------------------------- |
 | AW Downloader    | `ghcr.io/savvymeat/aw-downloader:dev`        |
 | VibraVid         | `ghcr.io/astraelabs/vibravid:latest`         |
-| Recyclarr        | `ghcr.io/recyclarr/recyclarr:8`              |
+| Recyclarr        | `ghcr.io/recyclarr/recyclarr:9.0.0`          |
 | Houndarr         | `ghcr.io/av1155/houndarr:latest`             |
 | Homepage         | `ghcr.io/gethomepage/homepage:latest`        |
 | Cinerr           | `alexkouzel/cinerr:latest`                   |

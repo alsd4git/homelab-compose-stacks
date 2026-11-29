@@ -1,8 +1,14 @@
 # Recyclarr policy
 
 Recyclarr keeps the shared Sonarr/Radarr quality policy declarative. It runs a
-daily sync at 04:17 Europe/Rome. Run `recyclarr sync --preview` after policy
-changes before deploying them.
+daily sync at 04:17 Europe/Rome, as configured in `settings.yml`. Run
+`docker exec recyclarr recyclarr sync --preview` to preview policy changes.
+
+Recyclarr 9 runs a persistent server in the container. Generate an API key with
+`openssl rand -hex 32` and set `RECYCLARR_API_KEY` in the private stack
+environment. The CLI can connect from inside the container without publishing
+the server port. When upgrading from version 8, move the schedule to
+`server.schedule.cron` in `settings.yml` and remove `CRON_SCHEDULE` from Compose.
 
 `recyclarr.yml`, `settings.yml`, and `secrets.yml` must remain directly in the
 mounted `/config` directory. `secrets.yml` is runtime-only and ignored by Git.

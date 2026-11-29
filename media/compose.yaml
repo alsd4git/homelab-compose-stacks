@@ -318,13 +318,13 @@ services:
       - npm_network
 
   recyclarr:
-    image: ghcr.io/recyclarr/recyclarr:8
+    image: ghcr.io/recyclarr/recyclarr:9.0.0
     container_name: recyclarr
     user: "1000:1000"
     restart: unless-stopped
     environment:
       - TZ=Europe/Rome
-      - CRON_SCHEDULE=17 4 * * *
+      - RECYCLARR_API_KEY=${RECYCLARR_API_KEY:?Set a private Recyclarr API key}
     volumes:
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/recyclarr:/config
     networks:
