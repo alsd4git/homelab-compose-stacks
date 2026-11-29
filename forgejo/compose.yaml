@@ -12,7 +12,8 @@ services:
     expose:
       - 3000 # Web UI (internal, for reverse proxy or internal access)
     ports:
-      - 2222:2222 # SSH git access (external mapping)
+      # Set the host LAN address to allow SSH from other machines.
+      - "${FORGEJO_SSH_BIND_IP:-127.0.0.1}:${FORGEJO_SSH_PORT:-2222}:${FORGEJO_SSH_PORT:-2222}"
     environment:
       USER_UID: 1000
       USER_GID: 1000

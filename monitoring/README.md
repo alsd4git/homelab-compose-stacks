@@ -175,6 +175,10 @@ These services can talk to the Docker daemon and should only be run in trusted n
 - `netalertx` and `watchyourlan` use `network_mode: host` for LAN scanning.
 - `dashdot` uses `privileged: true` for host metrics.
 - `scrutiny` needs `SYS_RAWIO` and device access to read disk health.
+  Set `SCRUTINY_DISK_1` and `SCRUTINY_DISK_2` to the host devices reported by `lsblk`.
+  On a host with one disk, remove the second device mapping before deploying.
+  For an existing deployment, keep the collector's current ID in `SCRUTINY_HOST_ID`
+  to preserve its identity in Scrutiny.
 
 **Public Exposure**
 

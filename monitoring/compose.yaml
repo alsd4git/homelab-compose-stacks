@@ -67,7 +67,7 @@ services:
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/beszel/beszel_agent_data:/var/lib/beszel-agent
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/beszel/beszel_socket:/beszel_socket
       - /var/run/docker.sock:/var/run/docker.sock:ro
-      # monitor other disks / partitions by mounting a folder in /extra-filesystems
+      # To monitor another filesystem, mount a directory from it under /extra-filesystems.
       # - /mnt/disk/.beszel:/extra-filesystems/sda1:ro
     environment:
       HUB_URL: ${BESZEL_HUB_URL}
@@ -115,9 +115,18 @@ services:
       - 61208 # Web UI/API (internal, for reverse proxy or internal access)
     pid: host
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/glances/glances.conf:/etc/glances.conf
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/glances/glances.conf
+        target: /etc/glances.conf
+        bind:
+          create_host_path: false
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}:/mnt/data:ro
-      - ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}:/mnt/media:ro
+      - type: bind
+        source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}
+        target: /mnt/media
+        read_only: true
+        bind:
+          create_host_path: false
       - /home:/fs/home:ro
       - /etc/os-release:/etc/os-release:ro
       - /var/run/docker.sock:/var/run/docker.sock:ro
@@ -142,7 +151,8 @@ services:
     #   - NET_RAW
     volumes:
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/homeassistant/config:/config
-      - /run/dbus:/run/dbus:ro # Required for Bluetooth, you also need Bluez on the host
+      # Bluetooth requires BlueZ and the system D-Bus on the host.
+      - /run/dbus:/run/dbus:ro
     ports:
       - 8123:8123 # Web UI (external mapping)
     expose:
@@ -153,8 +163,7 @@ services:
     container_name: homepage
     restart: unless-stopped
     depends_on:
-      homepage-socket-proxy:
-        condition: service_started
+      - homepage-socket-proxy
     environment:
       - HOMEPAGE_ALLOWED_HOSTS=homepage.${PUBLIC_DOMAIN:-example.com},homepage:3000,localhost:3000,127.0.0.1:3000
       - HOMEPAGE_VAR_PUBLIC_DOMAIN=${PUBLIC_DOMAIN:-example.com}
@@ -179,7 +188,12 @@ services:
     volumes:
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/homepage/config:/app/config
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}:/mnt/data:ro
-      - ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}:/mnt/media:ro
+      - type: bind
+        source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}
+        target: /mnt/media
+        read_only: true
+        bind:
+          create_host_path: false
       - /sys:/sys:ro
     networks:
       - npm_network
@@ -228,14 +242,8 @@ services:
       - ALWAYS_FRESH_INSTALL=${ALWAYS_FRESH_INSTALL:-false}
       - NETALERTX_DEBUG=${NETALERTX_DEBUG:-0}
     volumes:
-      - type: bind
-        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/netalertx/data
-        target: /data
-        read_only: false
-      - type: bind
-        source: /etc/localtime
-        target: /etc/localtime
-        read_only: true
+      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/netalertx/data:/data
+      - /etc/localtime:/etc/localtime:ro
     tmpfs:
       - "/tmp:uid=0,gid=0,mode=1700,rw,noexec,nosuid,nodev,async,noatime,nodiratime"
     mem_limit: 2048m
@@ -252,8 +260,12 @@ services:
       - 8086 # InfluxDB (internal, for reverse proxy or internal access)
     cap_add:
       - SYS_RAWIO
+    environment:
+      COLLECTOR_HOST_ID: ${SCRUTINY_HOST_ID:-docker-host}
     devices:
-      - /dev/sda
+      # Check the physical disk paths with lsblk on the Docker host.
+      - ${SCRUTINY_DISK_1:-/dev/sda}:${SCRUTINY_DISK_1:-/dev/sda}:rwm
+      - ${SCRUTINY_DISK_2:-/dev/sdb}:${SCRUTINY_DISK_2:-/dev/sdb}:rwm
     stdin_open: true
     tty: true
     volumes:

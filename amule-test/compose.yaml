@@ -33,8 +33,16 @@ services:
       - "4672:4672/udp" # ed2k udp
     volumes:
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/amule:/home/amule/.aMule
-      - ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}/downloads/incoming:/incoming
-      - ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}/downloads/temp:/temp
+      - type: bind
+        source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}/downloads/incoming
+        target: /incoming
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}/downloads/temp
+        target: /temp
+        bind:
+          create_host_path: false
     restart: unless-stopped
 
   amutorrent:

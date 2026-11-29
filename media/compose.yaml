@@ -18,8 +18,16 @@ services:
     container_name: aw-downloader
     volumes:
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/aw-downloader:/app/storage
-      - ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}/anime:/media/anime
-      - ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}/movies:/media/movies
+      - type: bind
+        source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}/anime
+        target: /media/anime
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}/movies
+        target: /media/movies
+        bind:
+          create_host_path: false
     environment:
       - APP_KEY=${AW_APP_KEY}
     expose:
@@ -36,7 +44,12 @@ services:
     expose:
       - 8080 # Web UI (internal, for reverse proxy or internal access)
     volumes:
-      - ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}:/media:ro
+      - type: bind
+        source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}
+        target: /media
+        read_only: true
+        bind:
+          create_host_path: false
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/cinerr:/data
     networks:
       - media_network
@@ -49,12 +62,17 @@ services:
     expose:
       - 8080 # Web UI (internal, for reverse proxy or internal access)
     environment:
-      - TZ=UTC
-      - PUID=1000
       - PGID=1000
+      - PUID=1000
+      - TZ=UTC
     volumes:
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/medialyze/config:/config
-      - ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}:/media:ro
+      - type: bind
+        source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}
+        target: /media
+        read_only: true
+        bind:
+          create_host_path: false
     networks:
       - media_network
       - npm_network
@@ -80,8 +98,7 @@ services:
       - npm_network
 
   byparr:
-    # v3.0.4 fixes the Cloudflare workload issues seen with earlier releases.
-    image: ghcr.io/thephaseless/byparr:3.0.4
+    image: ghcr.io/thephaseless/byparr:latest
     container_name: byparr
     restart: unless-stopped
     shm_size: 512mb
@@ -103,18 +120,24 @@ services:
     expose:
       - 8096 # rimossi 8920 (HTTPS off) e 7359/udp (broadcast non passa il bridge)
     environment:
+      # Check PUID and PGID against the owner of the config and media on the host.
       - PUID=1000
       - PGID=1000
       - TZ=Europe/Rome
     volumes:
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/jellyfin/library:/config
-      - ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}:/media
+      - type: bind
+        source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}
+        target: /media
+        bind:
+          create_host_path: false
     tmpfs:
       - /config/data/transcodes:rw,size=2g,mode=1777 # transcodes in RAM, salva l'NVMe
     devices:
       - /dev/dri:/dev/dri
     group_add:
-      - "105" # render gid del host (esplicito invece di sperare nel mapping dinamico)
+      # Verify the render device GID on the host: stat -c '%g' /dev/dri/renderD128
+      - ${JELLYFIN_RENDER_GID:?Set the render device GID for this host}
     mem_limit: 4g
     cpus: 3.5
     healthcheck:
@@ -186,7 +209,11 @@ services:
       - DOCKER_MODS=ghcr.io/gabe565/linuxserver-mod-vuetorrent
     volumes:
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/qbittorrent/config:/config
-      - ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}/downloads:/downloads
+      - type: bind
+        source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}/downloads
+        target: /downloads
+        bind:
+          create_host_path: false
     networks:
       - media_network
       - npm_network
@@ -227,7 +254,11 @@ services:
       - QBT_LOG_LEVEL=INFO
     volumes:
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/qbit-manage:/config
-      - ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}/downloads:/downloads
+      - type: bind
+        source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}/downloads
+        target: /downloads
+        bind:
+          create_host_path: false
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/qbittorrent/config:/qbittorrent:ro
     networks:
       - media_network
@@ -245,7 +276,11 @@ services:
       - TZ=Europe/Rome
     volumes:
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/radarr:/config
-      - ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}:/media
+      - type: bind
+        source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}
+        target: /media
+        bind:
+          create_host_path: false
     networks:
       - media_network
       - npm_network
@@ -262,7 +297,11 @@ services:
       - TZ=Europe/Rome
     volumes:
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/sonarr/config:/config
-      - ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}:/media
+      - type: bind
+        source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}
+        target: /media
+        bind:
+          create_host_path: false
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://127.0.0.1:8989"]
       interval: 30s
@@ -295,17 +334,17 @@ services:
       - DJANGO_DEBUG=false
       - DJANGO_DB_DIR=/app/data
       - DJANGO_SECRET_KEY=${VIBRAVID_DJANGO_SECRET_KEY:?VIBRAVID_DJANGO_SECRET_KEY must be set}
-      # Use the built-in appuser. Setting either ID triggers a recursive chown of /app/Video.
       - TZ=Europe/Rome
+      # Leave PUID and PGID unset to avoid recursively changing media ownership.
       - VIBRAVID_OUTPUT_ROOT=/app/Video
-      # Required when the UI is served through the HTTPS NPM proxy host.
+      # Trust the public HTTPS origin served by Nginx Proxy Manager.
       - ALLOWED_HOSTS=${VIBRAVID_PUBLIC_HOST:?VIBRAVID_PUBLIC_HOST must be set},localhost,127.0.0.1,vibravid
       - CSRF_TRUSTED_ORIGINS=https://${VIBRAVID_PUBLIC_HOST:?VIBRAVID_PUBLIC_HOST must be set}
       - USE_X_FORWARDED_HOST=true
       - SECURE_PROXY_SSL_HEADER_ENABLED=true
       - CSRF_COOKIE_SECURE=true
       - SESSION_COOKIE_SECURE=true
-      # Enable ARR integration with polling and Sonarr/Radarr webhooks.
+      # Sonarr and Radarr use polling and webhooks. Seerr webhooks stay disabled.
       - USE_ARR_SERVICES=true
       - ENABLE_ARR_POLLING=true
       - ENABLE_SEERR_WEBHOOK=false
@@ -313,18 +352,25 @@ services:
       - ENABLE_RADARR_WEBHOOK=true
       - SONARR_URL=http://sonarr:8989
       - SONARR_API_KEY=${SONARR_API_KEY:?SONARR_API_KEY must be set}
-      # Radarr integration uses the configured key for polling and webhooks.
       - RADARR_URL=http://radarr:7878
       - RADARR_API_KEY=${RADARR_API_KEY:?RADARR_API_KEY must be set}
-      # Used by VibraVid to try localized TMDB titles (Italian first) for ARR searches.
+      # Try localized TMDB titles, Italian first, when searching for Arr requests.
       - TMDB_API_KEY=${TMDB_API_KEY:-}
     volumes:
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/vibravid/data:/app/data
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/vibravid/logs:/app/logs
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/vibravid/config:/app/Conf
-      - ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}:/app/Video
-      # ARR returns paths under /media; keep them accessible alongside manual output.
-      - ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}:/media
+      - type: bind
+        source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}
+        target: /app/Video
+        bind:
+          create_host_path: false
+      # Arr returns paths under /media. Keep that alias alongside the manual output path.
+      - type: bind
+        source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}
+        target: /media
+        bind:
+          create_host_path: false
     networks:
       - media_network
       - npm_network

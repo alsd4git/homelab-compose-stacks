@@ -183,8 +183,8 @@ edns-packet-max=1232
 # Enable query logging
 log-queries
 
-# Enable DHCP (if using Pi-hole as DHCP server)
-dhcp-range=192.168.1.100,192.168.1.200,12h
+# Replace this example range with addresses on your LAN before enabling DHCP.
+dhcp-range=192.0.2.100,192.0.2.150,12h
 ```
 
 ## Security Notes

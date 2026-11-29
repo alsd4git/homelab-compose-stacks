@@ -82,7 +82,7 @@ This stack requires a `.env` file for configuration. A complete and recommended 
 
 > **AW Downloader notifications note:** configure Telegram through the AW Downloader UI's Notifications page using its Apprise destination. Enable both `Download Completato` and `Download Fallito`; the destination URL contains the bot credentials and is stored only in AW Downloader's private runtime database.
 
-> **Byparr pin note:** Byparr `v3.0.4` includes the browser-TLS and Cloudflare-solving fixes required by the MIRCrew/1337x workload. The compose file sets resource limits and disables the image healthcheck because `/health` starts a browser workload. `/docs` is a lightweight readiness probe, but it does not confirm that challenge solving works. Recheck both behaviors after image updates.
+> **Byparr note:** The stack follows `latest`, as deployed in Portainer. The compose file sets resource limits and disables the image healthcheck because `/health` starts a browser workload. `/docs` is a lightweight readiness probe. Check challenge solving separately after image updates.
 
 > **Web UI note:** every service with an internal web UI should be exposed on `npm_network` for Nginx Proxy Manager and added to Homepage for quick access; keep direct host exposure reserved for protocols that actually need it.
 
@@ -117,7 +117,7 @@ This stack requires a `.env` file for configuration. A complete and recommended 
 | Homepage         | `ghcr.io/gethomepage/homepage:latest`        |
 | Cinerr           | `alexkouzel/cinerr:latest`                   |
 | Medialyze        | `ghcr.io/frederikemmer/medialyze:latest`     |
-| Byparr           | `ghcr.io/thephaseless/byparr:3.0.4`          |
+| Byparr           | `ghcr.io/thephaseless/byparr:latest`         |
 | Jellyfin         | `linuxserver/jellyfin:latest`                |
 | Seerr            | `ghcr.io/seerr-team/seerr:latest`             |
 | Prowlarr         | `linuxserver/prowlarr:latest`                |
@@ -133,7 +133,7 @@ This stack requires a `.env` file for configuration. A complete and recommended 
    ```bash
    # Create required directories
    mkdir -p ${DOCKER_DATA_BASEFOLDER}/{sonarr,radarr,prowlarr,jellyfin,jellyseerr,qbittorrent,qbit-manage,aw-downloader,cinerr,medialyze,recyclarr,vibravid}
-   mkdir -p ${DOCKER_MEDIA_BASEFOLDER}/{tvseries,anime,downloads}
+   mkdir -p ${DOCKER_MEDIA_BASEFOLDER}/{tvseries,anime,movies,downloads}
    ```
 
 2. **Start the Stack**:

@@ -21,8 +21,9 @@ cp .env.example .env
 Key variables:
 
 - `DOCKER_DATA_BASEFOLDER`: persistent data root
-- `DOCKER_CONFIG_FILE`: host Docker `config.json` used by Watchtower for
-  private registry authentication
+- `DOCKER_CONFIG_FILE`: host Docker `config.json` used by Diun and Watchtower for
+  private registry authentication. Set it to an existing file on the Docker host.
+  For public images only, this can be a file containing `{}`.
 - `TELEGRAM_BOT_TOKEN`: Telegram bot token
 - `TELEGRAM_CHAT_ID`: Telegram chat ID
 

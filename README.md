@@ -115,6 +115,11 @@ Each stack folder follows the same basic shape:
 1. Choose a stack from the table above.
 2. Read the stack README for its specific requirements.
 3. Copy `.env.example` to `.env` and fill in the local values.
+   For bind mounts with `create_host_path: false`, check that each source exists
+   on the Docker host. Use `findmnt -T <path>` to verify that media paths are on
+   the expected disk before deploying. A directory left behind by an unmounted
+   disk can still pass the path check. Docker can create missing directories for
+   bind mounts written in short syntax.
 4. Deploy the stack:
 
    ```bash

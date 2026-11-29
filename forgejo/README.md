@@ -31,6 +31,7 @@ Key variables:
 - `FORGEJO_DISABLE_REGISTRATION`
 - `FORGEJO_REQUIRE_SIGNIN_VIEW`
 - `FORGEJO_SSH_PORT`
+- `FORGEJO_SSH_BIND_IP`: SSH listens on loopback by default. Set the host's LAN address in the stack environment for SSH access from other machines.
 - `FORGEJO_ALLOWED_USER_VISIBILITY_MODES`
 - `FORGEJO_DEFAULT_USER_VISIBILITY`
 - `FORGEJO_DEFAULT_ORG_VISIBILITY`
