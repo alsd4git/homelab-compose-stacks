@@ -218,7 +218,7 @@ services:
       - npm_network
 
   netalertx:
-    image: ghcr.io/netalertx/netalertx:latest
+    image: ghcr.io/netalertx/netalertx:26.11.0
     container_name: netalertx
     restart: unless-stopped
     network_mode: host
@@ -241,6 +241,9 @@ services:
       - GRAPHQL_PORT=${GRAPHQL_PORT:-20212}
       - ALWAYS_FRESH_INSTALL=${ALWAYS_FRESH_INSTALL:-false}
       - NETALERTX_DEBUG=${NETALERTX_DEBUG:-0}
+    healthcheck:
+      # The runtime user owns the private tmpfs and can read app_state.json.
+      test: ["CMD-SHELL", 'su-exec "$${PUID}:$${PGID}" /services/healthcheck.sh']
     volumes:
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/netalertx/data:/data
       - /etc/localtime:/etc/localtime:ro
