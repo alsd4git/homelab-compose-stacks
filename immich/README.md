@@ -39,8 +39,8 @@ This stack requires a `.env` file for configuration. A complete and recommended 
 
 - `UPLOAD_LOCATION`: The absolute path on your host machine where Immich will store uploaded photos and videos.
 - `DB_DATA_LOCATION`: The absolute path for storing PostgreSQL data.
-- `IMMICH_VERSION`: The major stable line to run. Keep it on `v3` across the fleet and
-  update it deliberately via Portainer after checking the release notes.
+- `IMMICH_VERSION`: The reviewed release tag for both server and machine learning.
+  Update it deliberately via Portainer after checking the release notes.
 - `DB_PASSWORD`: A secure password for the database.
 - `DB_USERNAME`: The database user (defaults to `postgres`).
 - `DB_DATABASE_NAME`: The name of the database (defaults to `immich`).
@@ -106,7 +106,7 @@ only after observing CPU, memory, and swap pressure during an import.
 
 Immich is deliberately excluded from unattended Watchtower updates. For each
 release, compare the official release Compose file with this repository's
-documented local patch set, pull the current `v3` images and redeploy the live
+documented local patch set, set the release tag and redeploy the live
 stacks through Portainer. Verify the server and machine-learning health checks,
 the reported application version, and migration logs before considering the
 update complete.
