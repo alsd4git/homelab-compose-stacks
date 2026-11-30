@@ -28,6 +28,8 @@ This stack requires a `.env` file for configuration. A complete and recommended 
    `PAPERLESS_SECRET_KEY` with `python3 -c "import secrets; print(secrets.token_urlsafe(64))"`.
    Keep this key private and do not rotate it casually: it signs sessions and
    tokens.
+   Behind an HTTPS reverse proxy, set `PAPERLESS_URL` to the external origin
+   without a trailing slash so Paperless accepts form submissions from that URL.
 
 ## Services & Ports
 

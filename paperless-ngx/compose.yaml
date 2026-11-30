@@ -76,6 +76,7 @@ services:
       # Required since Paperless-ngx v3. Keep the value in the untracked
       # deployment environment; changing it invalidates active sessions/tokens.
       PAPERLESS_SECRET_KEY: ${PAPERLESS_SECRET_KEY:?PAPERLESS_SECRET_KEY must be set}
+      PAPERLESS_URL: ${PAPERLESS_URL:-}
       PAPERLESS_REDIS: redis://broker:6379
       PAPERLESS_DBENGINE: sqlite
       PAPERLESS_TIKA_ENABLED: 1
