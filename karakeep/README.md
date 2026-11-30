@@ -48,9 +48,14 @@ Key variables:
 
 | Service | Image |
 | --- | --- |
-| KaraKeep web | `ghcr.io/karakeep-app/karakeep:${KARAKEEP_VERSION:-release}` |
+| KaraKeep web | `ghcr.io/karakeep-app/karakeep:${KARAKEEP_VERSION:-0.35.0}` |
 | Chrome | `ghcr.io/karakeep-app/karakeep-chrome:release` |
-| MeiliSearch | `getmeili/meilisearch:v1.41.0` |
+| MeiliSearch | `getmeili/meilisearch:v1.55.0` |
+
+Keep Meilisearch aligned with the official Compose file for the Karakeep
+release. Back up the app data and the search database before changing either
+version. For an existing Meilisearch database, follow its [upgrade guide](https://www.meilisearch.com/docs/resources/self_hosting/configuration/reference#dumpless-upgrade)
+and remove the migration flag after confirming the upgraded database works.
 
 ## Usage
 

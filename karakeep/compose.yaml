@@ -4,7 +4,7 @@
 # Note: Both mapped and exposed ports are documented. The long-term plan is to reduce direct port exposure in favor of reverse proxying for internal services.
 #
 # Required environment variables:
-# - KARAKEEP_VERSION: Version of KaraKeep to use (default: release)
+# - KARAKEEP_VERSION: Version of KaraKeep to use (default: 0.35.0)
 #
 # Optional environment variables:
 # - OPENAI_API_KEY: API key for OpenAI features (currently commented out in web service)
@@ -32,7 +32,7 @@ services:
       - karakeep_network
 
   meilisearch:
-    image: getmeili/meilisearch:v1.41.0
+    image: getmeili/meilisearch:v1.55.0
     container_name: karakeep-meilisearch
     restart: unless-stopped
     environment:
@@ -46,7 +46,7 @@ services:
       - karakeep_network
 
   web:
-    image: ghcr.io/karakeep-app/karakeep:${KARAKEEP_VERSION:-release}
+    image: ghcr.io/karakeep-app/karakeep:${KARAKEEP_VERSION:-0.35.0}
     container_name: karakeep
     restart: unless-stopped
     volumes:
