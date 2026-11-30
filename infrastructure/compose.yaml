@@ -153,6 +153,8 @@ services:
     # this part is important to read variables from inside the container
     env_file:
       - stack.env # for Portainer
+    environment:
+      ANALYTICS_DISABLED: "true"
     expose:
       - 1411 # web interface
     volumes:
