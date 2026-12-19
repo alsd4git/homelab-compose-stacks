@@ -26,9 +26,15 @@ Key variables:
 - `DOCKER_MEDIA_BASEFOLDER`
 - `TELEGRAM_API_ID`
 - `TELEGRAM_API_HASH`
+- `TELEGRAM_FILES_ORIGIN` — exact HTTPS origin of the upstream Telegram Files
+  UI, including the scheme and any non-default port, without a trailing slash.
+  Use the upstream hostname, not the watcher's. Cookies require HTTPS.
 - `FILEBROWSER_ADMIN_PASSWORD`
 - `CUP_GHCR_TOKEN` — GitHub token with package-read access, required when CUP
   monitors private GHCR images.
+
+Before redeploying Telegram Files, set `TELEGRAM_FILES_ORIGIN` and ensure UID/GID
+`1000:1000` can write to both the `tg-files` data bind and the Telegram media bind.
 
 ## Services & Ports
 
@@ -71,6 +77,11 @@ Key variables:
   `CUP_GHCR_TOKEN`, so never add the token to `cup.json` or Git.
 - `upsnap` uses `network_mode: host`, which exposes it directly on the host interface.
 - Keep the Telegram credentials and admin password in `.env`.
+- Telegram Files runs Java and nginx as `1000:1000`. Keep
+  `${DOCKER_DATA_BASEFOLDER}/tg-files` private (mode `0700`): it holds the
+  database and account sessions. Manual downloads use the TDLib cache under
+  `tg-files/account/`, not the separate `/media` mount. The cache is not a
+  permanent archive. Do not share the whole account directory.
 - FileBrowser Quantum uses the inline `filebrowser_config` Compose config at
   `/home/filebrowser/config.yaml`. Its database stays in the persistent data
   mount. Back up that database before migrating an older installation.
