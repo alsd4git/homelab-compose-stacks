@@ -48,7 +48,7 @@ Key variables:
 
 | Service | Image |
 | --- | --- |
-| KaraKeep web | `ghcr.io/karakeep-app/karakeep:${KARAKEEP_VERSION:-0.35.0}` |
+| KaraKeep web | `ghcr.io/karakeep-app/karakeep:${KARAKEEP_VERSION:-0.36.0}` |
 | Chrome | `ghcr.io/karakeep-app/karakeep-chrome:release` |
 | MeiliSearch | `getmeili/meilisearch:v1.55.0` |
 
