@@ -86,6 +86,23 @@ streaming migration is needed here.
 This migration applies when upgrading from an older configuration, including
 when moving directly to 5.4.0. The Compose file uses the official `latest` image.
 
+## RomM 5.5 migration
+
+Read the [5.5.0 migration notes](https://github.com/rommapp/romm/releases/tag/5.5.0)
+even if deploying 5.5.1 or later. Back up the database, assets and config,
+then allow first-start database migrations to finish without restarting RomM.
+Move `emulatorjs.cache_limit` to `emulatorjs.cache.limit` if present:
+
+```yaml
+emulatorjs:
+  cache:
+    limit: null
+```
+
+Keep the existing limit if it differs from this example. RomM now rejects
+scalar values for configuration sections that expect a mapping. Check the
+release notes for integration changes if you use Tinfoil, OIDC or save sync.
+
 ## Security Notes
 
 - Keep `ROMM_AUTH_SECRET_KEY` and database credentials in `.env`.
