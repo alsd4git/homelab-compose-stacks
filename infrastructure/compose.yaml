@@ -126,7 +126,7 @@ services:
 
   tinyauth:
     container_name: tinyauth
-    image: ghcr.io/steveiliop56/tinyauth:v5
+    image: ghcr.io/tinyauthapp/tinyauth:v5
     restart: unless-stopped
     expose:
       - 3000 # Internal TinyAuth port for reverse proxy or internal access
@@ -147,7 +147,7 @@ services:
       - npm_network
 
   pocket-id:
-    image: ghcr.io/pocket-id/pocket-id:v2
+    image: ghcr.io/pocket-id/pocket-id:v3
     container_name: pocket-id
     restart: unless-stopped
     # this part is important to read variables from inside the container
@@ -158,7 +158,9 @@ services:
     expose:
       - 1411 # web interface
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/pocket-id:/app/data
+      # Use a separate data directory so the v2 data remains restorable.
+      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/pocket-id-v3:/app/data
+      - pocket-id-cache:/app/cache
     # Optional healthcheck
     healthcheck:
       test: ["CMD", "/app/pocket-id", "healthcheck"]
@@ -189,4 +191,5 @@ networks:
     driver: bridge
 
 volumes:
+  pocket-id-cache:
   vaultls-data:

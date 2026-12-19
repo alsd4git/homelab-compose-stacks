@@ -67,9 +67,25 @@ This stack requires a `.env` file for configuration. A complete and recommended 
 | DDNS Updater        | `qmcgaw/ddns-updater`              |
 | Nginx Proxy Manager | `jc21/nginx-proxy-manager:latest`  |
 | Step CA             | `smallstep/step-ca`                |
-| TinyAuth            | `ghcr.io/steveiliop56/tinyauth:v5` |
-| Pocket ID           | `ghcr.io/pocket-id/pocket-id:v2`   |
-| VaultLS             | `ghcr.io/7ritn/vaultls:latest`     |
+| TinyAuth            | `ghcr.io/tinyauthapp/tinyauth:v5` |
+| Pocket ID           | `ghcr.io/pocket-id/pocket-id:v3`  |
+| VaultLS             | `ghcr.io/7ritn/vaultls:latest`    |
+
+These tags follow updates within their major versions. Review migration
+guides before changing either major tag.
+
+### Pocket ID v3
+
+Before upgrading, back up the v2 data directory and keep the existing
+`ENCRYPTION_KEY` and HTTPS `APP_URL`. Stop v2 before taking the final copy of
+its SQLite data and uploads into the new `pocket-id-v3` bind directory. Keep
+the original directory untouched for rollback. For new installs and upgrades,
+prepare the new directory and its contents for UID/GID `65532:65532`.
+The named cache volume is disposable. Pocket ID may answer HTTP 503 during
+the first start while it downloads and runs its migration tool. Check the
+migration logs, then test a fresh passkey sign-in through TinyAuth. Roll back
+by switching both the image and the data bind to v2, never by starting v2 on
+the migrated database. See the [official migration guide](https://pocket-id.org/docs/setup/upgrade-to-v3).
 
 ## Usage
 
