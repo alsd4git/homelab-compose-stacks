@@ -141,11 +141,22 @@ services:
       - 8080 # Web UI (internal, for reverse proxy or internal access)
     volumes:
       - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/dozzle
+        target: /data
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
         source: /var/run/docker.sock
         target: /var/run/docker.sock
         bind:
           create_host_path: false
     environment:
+      DOZZLE_AUTH_PROVIDER: simple
+      DOZZLE_AUTH_OIDC_ISSUER: "${DOZZLE_AUTH_OIDC_ISSUER:-}"
+      DOZZLE_AUTH_OIDC_CLIENT_ID: "${DOZZLE_AUTH_OIDC_CLIENT_ID:-}"
+      DOZZLE_AUTH_OIDC_CLIENT_SECRET: "${DOZZLE_AUTH_OIDC_CLIENT_SECRET:-}"
+      DOZZLE_AUTH_OIDC_NAME: "Pocket ID"
       DOZZLE_ENABLE_ACTIONS: "true"
       DOZZLE_ENABLE_SHELL: "true"
     networks:

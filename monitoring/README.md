@@ -57,6 +57,10 @@ Optional variables:
 
 Homebox requires `HBOX_AUTH_API_KEY_PEPPER` to boot cleanly and validate API keys. Generate it once with `openssl rand -base64 48` and keep it stable across restarts so existing API keys remain valid.
 
+Dozzle uses [simple authentication](https://dozzle.dev/guide/authentication/simple). Before deployment, generate a private `users.yml` in `${DOCKER_DATA_BASEFOLDER}/dozzle` with at least one password-backed administrator. The directory is mounted read-only. For [optional OIDC](https://dozzle.dev/guide/authentication/oauth), set the three `DOZZLE_AUTH_OIDC_*` variables and register `/api/auth/callback` on the Dozzle URL. Only verified emails listed in the file can sign in. Local roles still apply.
+
+[Beszel OAuth / OIDC](https://www.beszel.dev/guide/oauth) is optional. Configure the provider in the hub's PocketBase users collection and register `/api/oauth2-redirect` on the public hub URL. Keep password access available while testing the existing account and the Homepage widget. The provider secret belongs in PocketBase.
+
 Homepage can be mounted from `${DOCKER_DATA_BASEFOLDER}/homepage/config`, and it also receives read-only mounts for `${DOCKER_DATA_BASEFOLDER}`, `${DOCKER_MEDIA_BASEFOLDER}`, and `/sys` so the `resources` widget can report disk usage and temperature data for the host mounts.
 
 Homepage connects to `homepage-socket-proxy:2375` on a dedicated internal network.
@@ -115,7 +119,7 @@ The services on `npm_network` are intended to be reverse-proxied through Nginx P
 1. Create the data directories:
 
    ```bash
-   mkdir -p ${DOCKER_DATA_BASEFOLDER}/{beszel,homeassistant/{config,media},homebox,homepage,netalertx,scrutiny,speedtest-tracker,wyl2,glances}
+   mkdir -p ${DOCKER_DATA_BASEFOLDER}/{beszel,dozzle,homeassistant/{config,media},homebox,homepage,netalertx,scrutiny,speedtest-tracker,wyl2,glances}
    ```
 
 2. Create the private Homepage config directory:
