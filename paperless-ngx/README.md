@@ -31,6 +31,17 @@ This stack requires a `.env` file for configuration. A complete and recommended 
    Behind an HTTPS reverse proxy, set `PAPERLESS_URL` to the external origin
    without a trailing slash so Paperless accepts form submissions from that URL.
 
+## Optional OpenID Connect
+
+Set `PAPERLESS_APPS=allauth.socialaccount.providers.openid_connect` and store
+`PAPERLESS_SOCIALACCOUNT_PROVIDERS` as a single line of JSON in the private
+environment. Follow the [Paperless authentication guide](https://docs.paperless-ngx.com/authentication/)
+for the provider settings. Register the exact callback URL
+`https://<host>/accounts/oidc/<provider_id>/login/callback/`.
+
+Local login stays enabled and social signups are disabled. Sign in locally
+and link the provider from **My Profile** before testing SSO in a new session.
+
 ## Services & Ports
 
 | Service | Internal Port | Access Pattern | Notes |
