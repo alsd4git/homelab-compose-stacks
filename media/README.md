@@ -45,6 +45,8 @@ This stack requires a `.env` file for configuration. A complete and recommended 
 
 - `DOCKER_DATA_BASEFOLDER`: The absolute path for storing persistent data.
 - `DOCKER_MEDIA_BASEFOLDER`: The absolute path for your media files.
+- Set `JELLYFIN_RENDER_GID` to the numeric group ID reported by `stat -c '%g' /dev/dri/renderD128` on the Docker host.
+- Set `RECYCLARR_API_KEY` to a private API key. Preserve the existing key when upgrading.
 - `QBITTORRENT_USERNAME`: qBittorrent Web UI username used by `qbit_manage`
 - `QBITTORRENT_PASSWORD`: qBittorrent Web UI password used by `qbit_manage`
 - `AW_APP_KEY`: Application key used by AW Downloader.
@@ -79,6 +81,9 @@ This stack requires a `.env` file for configuration. A complete and recommended 
 > **qbit_manage note:** create `${DOCKER_DATA_BASEFOLDER}/qbit-manage/config.yml` from `qbit-manage/config.yml.example`, keep the qBittorrent credentials in the stack env, and leave cleanup/cat-moves disabled unless you are ready to automate deletions. Scheduled runs assign tracker tags and apply non-destructive limits: ShareIsland 7 days and ItaTorrents 8 days with a 1,000 Kbit/s (125 KiB/s) aggregate upload cap per tracker, and the `Public` catch-all 24 hours with a 100 Kbit/s (about 13 KiB/s) aggregate cap. Rechecks remain manual. The private groups retain a torrent when the tracker reports no other seed; otherwise qBittorrent pauses it at its limit, while files and the torrent entry remain intact. Add an explicit tracker rule before using any additional private tracker. The category map should mirror the real qBittorrent folder layout, e.g. `/downloads/Radarr/` and `/downloads/Sonarr/`.
 
 > **qBittorrent preferences note:** the reviewed non-secret desired state lives in [`qbittorrent/qBittorrent.conf.example`](qbittorrent/qBittorrent.conf.example). It is a reference applied through the Web UI/API, not a replacement for the private runtime configuration.
+
+Before upgrading qBittorrent, check the supported version range reported in
+the qbit_manage startup logs. Keep the version check enabled.
 
 qbit_manage 5 requires a separate Web UI login. On first start, read the generated
 password from `qbm_initial_password.txt` in the private qbit_manage config directory.

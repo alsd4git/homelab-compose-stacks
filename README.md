@@ -49,7 +49,9 @@ Curated public Docker Compose stacks for a homelab, designed to stay consistent,
 
 | Stack | Purpose |
 | --- | --- |
+| [aMule Test](amule-test/README.md) | eD2k and Kad downloads with the amutorrent web interface |
 | [Automation](automation/README.md) | Docker event notifications, image monitoring, and container updates |
+| [Dockpeek](dockpeek/README.md) | Docker container overview through a restricted socket proxy |
 | [Forgejo](forgejo/README.md) | Private Git hosting with Postgres and SSH access |
 | [GitLab Runner](gitlab-runner/README.md) | Self-hosted GitLab CI runner using the Docker executor |
 | [Immich](immich/README.md) | Photo and video management |
@@ -62,7 +64,7 @@ Curated public Docker Compose stacks for a homelab, designed to stay consistent,
 | [Pi-hole](pihole/README.md) | DNS sinkhole and network ad blocking |
 | [RomM](romm/README.md) | Game library management |
 | [RustDesk Relay](rustdesk-relay/README.md) | Remote desktop relay infrastructure |
-| [Tracearr](tracearr/README.md) | Traceability and media import stack |
+| [Tracearr](tracearr/README.md) | Media server activity and account sharing monitoring |
 | [Utilities](utilities/README.md) | File management, document processing, and utility services |
 
 ## Standardization
@@ -128,16 +130,23 @@ Each stack folder follows the same basic shape:
 
 Before updating a stateful stack, back up its database and persistent volumes, record the currently deployed image versions, and read the upstream migration notes. Validate the rendered configuration with `docker compose config` before deployment. A rollback requires both the previous images and data compatible with those versions.
 
+See the [operations guide](docs/operations.md) for Portainer updates, host overrides, verification and rollback.
+
 ## Development
 
 ### Pre-commit hooks
 
 1. Install [uv](https://github.com/astral-sh/uv) if needed.
 2. Install pre-commit with `uv tool install pre-commit`.
-3. Install the repo hooks with `uv run pre-commit install`.
-4. Optionally run the full check with `uv run pre-commit run --all-files`.
+3. Install the repo hooks with `pre-commit install`.
+4. Run all checks with `uvx --from pre-commit pre-commit run --all-files`.
 
-The pre-commit setup keeps YAML consistent with `yamllint`, enforces whitespace hygiene, and validates `.env` files with `dotenv-linter`. GitHub Actions also validates the Compose configuration for public stacks that have complete example environments.
+The hooks check YAML, whitespace and example environments. They reject files
+tracked against the root `.gitignore`, including a force-added `.env`.
+Gitleaks scans a temporary copy of the Git index, including on clean CI
+checkouts. Stage intended changes before checking them. The scan excludes
+untracked files and previous commits. GitHub Actions also validates every
+tracked top-level stack with its own `.env.example`.
 
 ## Additional Resources
 

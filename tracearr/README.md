@@ -1,6 +1,6 @@
 # Tracearr Stack
 
-Traceability and media import stack built around PostgreSQL 18 and Redis, with the web UI attached to the shared reverse-proxy network.
+Media server activity and account sharing monitoring with TimescaleDB on PostgreSQL 18 and Redis. The web UI joins the shared reverse-proxy network.
 
 ## Features
 
