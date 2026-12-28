@@ -16,6 +16,8 @@ services:
   aw-downloader:
     image: ghcr.io/savvymeat/aw-downloader:dev
     container_name: aw-downloader
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     volumes:
       - type: bind
         source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/aw-downloader
@@ -181,7 +183,7 @@ services:
       - npm_network
 
   seerr:
-    image: ghcr.io/seerr-team/seerr:latest
+    image: ghcr.io/seerr-team/seerr:v3
     container_name: seerr
     labels:
       com.centurylinklabs.watchtower.enable: "true"
@@ -380,8 +382,10 @@ services:
       - npm_network
 
   recyclarr:
-    image: ghcr.io/recyclarr/recyclarr:9.2.0
+    image: ghcr.io/recyclarr/recyclarr:9
     container_name: recyclarr
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     user: "1000:1000"
     restart: unless-stopped
     environment:
@@ -399,6 +403,8 @@ services:
   vibravid:
     image: ghcr.io/astraelabs/vibravid:latest
     container_name: vibravid
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     expose:
       - 8000 # Web UI (internal, for reverse proxy or internal access)

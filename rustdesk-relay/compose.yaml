@@ -23,7 +23,9 @@ name: rustdesk-relay
 services:
   hbbs:
     container_name: hbbs
-    image: rustdesk/rustdesk-server:latest
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+    image: rustdesk/rustdesk-server:1
     command: hbbs
     volumes:
       - type: bind
@@ -42,7 +44,9 @@ services:
 
   hbbr:
     container_name: hbbr
-    image: rustdesk/rustdesk-server:latest
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+    image: rustdesk/rustdesk-server:1
     command: hbbr
     volumes:
       - type: bind

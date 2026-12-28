@@ -18,6 +18,8 @@ services:
   chrome:
     image: ghcr.io/karakeep-app/karakeep-chrome:release
     container_name: karakeep-chrome
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     init: true
     command:

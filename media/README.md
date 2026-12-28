@@ -122,14 +122,14 @@ See the [upgrade guide](https://github.com/StuffAnThings/qbit_manage/wiki/Securi
 | ---------------- | -------------------------------------------- |
 | AW Downloader    | `ghcr.io/savvymeat/aw-downloader:dev`        |
 | VibraVid         | `ghcr.io/astraelabs/vibravid:latest`         |
-| Recyclarr        | `ghcr.io/recyclarr/recyclarr:9.2.0`          |
+| Recyclarr        | `ghcr.io/recyclarr/recyclarr:9`              |
 | Houndarr         | `ghcr.io/av1155/houndarr:latest`             |
-| Homepage         | `ghcr.io/gethomepage/homepage:latest`        |
+| Homepage         | `ghcr.io/gethomepage/homepage:v2`          |
 | Cinerr           | `alexkouzel/cinerr:latest`                   |
 | Medialyze        | `ghcr.io/frederikemmer/medialyze:latest`     |
 | Byparr           | `ghcr.io/thephaseless/byparr:latest`         |
 | Jellyfin         | `linuxserver/jellyfin:latest`                |
-| Seerr            | `ghcr.io/seerr-team/seerr:latest`             |
+| Seerr            | `ghcr.io/seerr-team/seerr:v3`              |
 | Prowlarr         | `linuxserver/prowlarr:latest`                |
 | qBittorrent      | `linuxserver/qbittorrent:5.3.1`               |
 | qbit_manage      | `ghcr.io/stuffanthings/qbit_manage:v5.0.0`    |

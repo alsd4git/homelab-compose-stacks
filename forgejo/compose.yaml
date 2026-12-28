@@ -4,6 +4,8 @@ services:
   forgejo:
     image: codeberg.org/forgejo/forgejo:${FORGEJO_VERSION:-15-rootless}
     container_name: forgejo
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     user: "1000:1000"
     restart: unless-stopped
     depends_on:

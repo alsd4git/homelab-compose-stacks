@@ -39,10 +39,10 @@ Key variables:
 
 | Service | Image |
 | --- | --- |
-| RomM | `rommapp/romm:latest` |
+| RomM | `rommapp/romm:5` |
 | MariaDB | `mariadb:13.1.2` |
 
-RomM follows the upstream `latest` tag. Back up its data and review upstream
+RomM follows the `5` release line. Back up its data and review upstream
 release notes before redeploying. The [RomM 5.5.2 example](https://github.com/rommapp/romm/blob/5.5.2/examples/docker-compose.example.yml)
 tracks MariaDB `latest`. This stack pins the release used by the
 [development stack](https://github.com/rommapp/romm/blob/5.5.2/docker-compose.yml)
@@ -88,7 +88,7 @@ to one entry per container; this stack does not enable streaming, so no
 streaming migration is needed here.
 
 This migration applies when upgrading from an older configuration, including
-when moving directly to 5.4.0. The Compose file uses the official `latest` image.
+when moving directly to 5.4.0. The Compose file tracks major version 5.
 
 ## RomM 5.5 migration
 

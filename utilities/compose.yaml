@@ -103,8 +103,10 @@ services:
       - cup_config:/config
 
   filebrowser-quantum:
-    image: ghcr.io/gtsteffaniak/filebrowser:stable
+    image: ghcr.io/gtsteffaniak/filebrowser:2-stable
     container_name: filebrowser-quantum
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     environment:
       FILEBROWSER_CONFIG: /home/filebrowser/config.yaml
       FILEBROWSER_ADMIN_PASSWORD: ${FILEBROWSER_ADMIN_PASSWORD}
@@ -141,6 +143,8 @@ services:
   telegram-files:
     image: ghcr.io/jarvis2f/telegram-files:latest
     container_name: telegram-files
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     expose:
       - 80 # Web UI (internal, for reverse proxy or internal access)

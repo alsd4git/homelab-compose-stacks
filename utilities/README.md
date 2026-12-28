@@ -54,7 +54,7 @@ Before redeploying Telegram Files, set `TELEGRAM_FILES_ORIGIN` and ensure UID/GI
 | --- | --- |
 | ConvertX | `ghcr.io/c4illin/convertx` |
 | CUP | `ghcr.io/sergi0g/cup:latest` |
-| FileBrowser Quantum | `ghcr.io/gtsteffaniak/filebrowser:stable` |
+| FileBrowser Quantum | `ghcr.io/gtsteffaniak/filebrowser:2-stable` |
 | Telegram Files | `ghcr.io/jarvis2f/telegram-files:latest` |
 | UpSnap | `ghcr.io/seriousm4x/upsnap:latest` |
 
@@ -62,7 +62,10 @@ Before redeploying Telegram Files, set `TELEGRAM_FILES_ORIGIN` and ensure UID/GI
 
 1. Copy `.env.example` to `.env`.
 2. Set the required environment variables.
-3. Start the stack:
+3. Verify that `${DOCKER_DATA_BASEFOLDER}/test` exists on the intended disk
+   and is accessible to UID/GID 1000. FileBrowser mounts this directory as
+   `/srv`. Deleting it while the container is running breaks the next update.
+4. Start the stack:
 
    ```bash
    docker compose up -d

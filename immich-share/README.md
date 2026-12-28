@@ -31,6 +31,6 @@ check that the link stops working after the cache expires.
 
 ## Updates
 
-Set `IPP_VERSION` once for both images. Keep `alangrainger/immich-public-proxy` and
+Set `IPP_VERSION` once for both images. The default tracks IPP major 4 independently of the Immich server version. Keep `alangrainger/immich-public-proxy` and
 `alangrainger/immich-public-proxy-upload` on the same release. Review the
 shared `CONFIG` block and test gallery access and upload permissions together.

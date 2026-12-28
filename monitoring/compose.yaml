@@ -45,7 +45,7 @@ name: monitoring
 
 services:
   beszel:
-    image: henrygd/beszel:latest
+    image: henrygd/beszel:0.21
     container_name: beszel
     labels:
       com.centurylinklabs.watchtower.enable: "true"
@@ -69,7 +69,7 @@ services:
       - npm_network
 
   beszel-agent:
-    image: henrygd/beszel-agent:latest
+    image: henrygd/beszel-agent:0.21
     container_name: beszel-agent
     labels:
       com.centurylinklabs.watchtower.enable: "true"
@@ -101,7 +101,7 @@ services:
       LISTEN: /beszel_socket/beszel.sock
 
   dashdot:
-    image: mauricenino/dashdot:latest
+    image: mauricenino/dashdot:8
     container_name: dashdot
     labels:
       com.centurylinklabs.watchtower.enable: "true"
@@ -132,7 +132,7 @@ services:
       - npm_network
 
   dozzle:
-    image: amir20/dozzle:latest
+    image: amir20/dozzle:v11
     container_name: dozzle
     labels:
       com.centurylinklabs.watchtower.enable: "true"
@@ -235,7 +235,7 @@ services:
       - 8123 # Web UI (internal, for reverse proxy or internal access)
 
   homepage:
-    image: ghcr.io/gethomepage/homepage:latest
+    image: ghcr.io/gethomepage/homepage:v2
     container_name: homepage
     labels:
       com.centurylinklabs.watchtower.enable: "true"
@@ -292,8 +292,10 @@ services:
       - homepage_docker_monitoring
 
   homebox:
-    image: ghcr.io/sysadminsmedia/homebox:latest-rootless
+    image: ghcr.io/sysadminsmedia/homebox:0-rootless
     container_name: homebox
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: always
     expose:
       - 7745 # Web UI (internal, for reverse proxy or internal access)
@@ -314,8 +316,10 @@ services:
       - npm_network
 
   netalertx:
-    image: ghcr.io/netalertx/netalertx:26.12.0
+    image: ghcr.io/netalertx/netalertx:26
     container_name: netalertx
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     network_mode: host
     read_only: true
@@ -359,6 +363,8 @@ services:
   scrutiny:
     image: ghcr.io/analogj/scrutiny:master-omnibus
     container_name: scrutiny
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     expose:
       - 8080 # Web UI (internal, for reverse proxy or internal access)
@@ -422,6 +428,8 @@ services:
   wyl:
     image: aceberg/watchyourlan:v2
     container_name: watchyourlan
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     network_mode: host
     environment:
@@ -449,6 +457,8 @@ services:
   homepage-socket-proxy:
     image: linuxserver/socket-proxy:latest
     container_name: homepage-socket-proxy
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     read_only: true
     environment:

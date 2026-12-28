@@ -23,6 +23,8 @@ services:
   immich-public-proxy:
     <<: *ipp-defaults
     container_name: ipp
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     image: alangrainger/immich-public-proxy:${IPP_VERSION:?Set IPP_VERSION}
     healthcheck:
       test: ["CMD", "curl", "-fsS", "-m", "4", "-o", "/dev/null", "http://127.0.0.1:3000/share/healthcheck"]
@@ -34,6 +36,8 @@ services:
   immich-public-proxy-upload:
     <<: *ipp-defaults
     container_name: ipp-upload
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     image: alangrainger/immich-public-proxy-upload:${IPP_VERSION:?Set IPP_VERSION}
     healthcheck:
       test: ["CMD", "curl", "-fsS", "-m", "4", "-o", "/dev/null", "http://127.0.0.1:3000/healthcheck"]

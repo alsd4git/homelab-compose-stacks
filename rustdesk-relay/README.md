@@ -47,8 +47,8 @@ This stack uses host networking and requires these ports:
 
 | Service | Image |
 | --- | --- |
-| hbbs | `rustdesk/rustdesk-server:latest` |
-| hbbr | `rustdesk/rustdesk-server:latest` |
+| hbbs | `rustdesk/rustdesk-server:1` |
+| hbbr | `rustdesk/rustdesk-server:1` |
 
 ## Usage
 

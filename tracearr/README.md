@@ -41,7 +41,7 @@ Key variables:
 
 | Service | Image |
 | --- | --- |
-| Tracearr | `ghcr.io/connorgallopo/tracearr:3.4.0` |
+| Tracearr | `ghcr.io/connorgallopo/tracearr:3.4` |
 | PostgreSQL | `timescale/timescaledb-ha:pg18.4-ts2.29.1` |
 | Redis | `redis:8-alpine` |
 

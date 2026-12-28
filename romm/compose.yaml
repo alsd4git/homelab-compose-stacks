@@ -7,8 +7,10 @@ volumes:
 
 services:
   romm:
-    image: rommapp/romm:latest
+    image: rommapp/romm:5
     container_name: romm
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     environment:
       DB_HOST: romm-db

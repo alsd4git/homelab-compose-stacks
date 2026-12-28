@@ -39,9 +39,9 @@ Key variables:
 
 | Service | Image |
 | --- | --- |
-| Diun | `crazymax/diun:latest` |
-| Docker Telegram Notifier | `lorcas/docker-telegram-notifier:latest` |
-| Watchtower | `nickfedor/watchtower:latest` |
+| Diun | `crazymax/diun:4` |
+| Docker Telegram Notifier | `lorcas/docker-telegram-notifier:1` |
+| Watchtower | `nickfedor/watchtower:1` |
 
 ## Usage
 
@@ -55,17 +55,22 @@ Key variables:
 
 ## Automatic updates
 
-Watchtower only updates containers labeled
-`com.centurylinklabs.watchtower.enable: "true"`. The labels in the Compose
-files are the allowlist. Opt in selected media apps, dashboards, utilities
-and LAN frontends. Review database migrations, identity, DNS, storage and
-coupled application versions manually. Diun can still report new images.
+Watchtower selects running containers matching either label below.
 
-When migrating from the default policy, apply the label filter to Watchtower
-first, outside its scheduled run. Automatic updates pause for each service
-until its container has been recreated with the new label. Check the effective
-labels on the host, including any containers managed outside this repository.
-Review the next scheduled report before expanding the list.
+- `com.centurylinklabs.watchtower.enable=true` opts a service into updates.
+- `io.portainer.server=true` also includes standalone Portainer servers.
+  Remove this second selector to manage Portainer upgrades separately.
+
+Use the combined label filter on its own. Enabling `WATCHTOWER_LABEL_ENABLE`
+as well would require the first label on every selected container.
+Check the labels on the host before deployment, including services outside
+this repository. Keep a current Portainer backup and a recovery path that
+works when the management UI is unavailable.
+
+Watchtower itself follows the version 1 line. Other major tags also allow
+updates within the selected series. A moving tag can still introduce schema
+changes. Check the scheduled report and application health after updates,
+especially for services that share a database or run as a pair.
 
 ## Security Notes
 

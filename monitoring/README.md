@@ -94,15 +94,15 @@ The services on `npm_network` are intended to be reverse-proxied through Nginx P
 
 | Service | Image |
 | --- | --- |
-| Beszel | `henrygd/beszel:latest` |
-| Beszel Agent | `henrygd/beszel-agent:latest` |
-| Dashdot | `mauricenino/dashdot:latest` |
-| Dozzle | `amir20/dozzle:latest` |
+| Beszel | `henrygd/beszel:0.21` |
+| Beszel Agent | `henrygd/beszel-agent:0.21` |
+| Dashdot | `mauricenino/dashdot:8` |
+| Dozzle | `amir20/dozzle:v11` |
 | Glances | `nicolargo/glances:latest-full` |
 | Home Assistant | `linuxserver/homeassistant:2026.12.3` |
-| Homebox | `ghcr.io/sysadminsmedia/homebox:latest-rootless` |
-| Homepage | `ghcr.io/gethomepage/homepage:latest` |
-| NetAlertX | `ghcr.io/netalertx/netalertx:26.12.0` |
+| Homebox | `ghcr.io/sysadminsmedia/homebox:0-rootless` |
+| Homepage | `ghcr.io/gethomepage/homepage:v2` |
+| NetAlertX | `ghcr.io/netalertx/netalertx:26` |
 | Scrutiny | `ghcr.io/analogj/scrutiny:master-omnibus` |
 | Speedtest Tracker | `linuxserver/speedtest-tracker:latest` |
 | WatchYourLAN | `aceberg/watchyourlan:v2` |

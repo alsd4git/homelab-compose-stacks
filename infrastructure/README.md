@@ -65,7 +65,7 @@ This stack requires a `.env` file for configuration. A complete and recommended 
 | Service             | Image                              |
 | ------------------- | ---------------------------------- |
 | DDNS Updater        | `qmcgaw/ddns-updater:latest`              |
-| Nginx Proxy Manager | `jc21/nginx-proxy-manager:2.17.1`  |
+| Nginx Proxy Manager | `jc21/nginx-proxy-manager:2`  |
 | Step CA             | `smallstep/step-ca:0.31.0`                |
 | TinyAuth            | `ghcr.io/tinyauthapp/tinyauth:v5` |
 | Pocket ID           | `ghcr.io/pocket-id/pocket-id:v3`  |

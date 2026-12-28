@@ -2,8 +2,10 @@ name: tracearr
 
 services:
   tracearr:
-    image: ghcr.io/connorgallopo/tracearr:3.4.0
+    image: ghcr.io/connorgallopo/tracearr:3.4
     container_name: tracearr
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     expose:
       - 3000 # Web UI (internal, for reverse proxy or internal access)
@@ -69,6 +71,8 @@ services:
   tracearr-redis:
     image: redis:8-alpine
     container_name: tracearr-redis
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     expose:
       - 6379 # Redis (internal, for application access only)
