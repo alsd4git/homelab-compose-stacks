@@ -51,10 +51,10 @@ Curated public Docker Compose stacks for a homelab, designed to stay consistent,
 | --- | --- |
 | [aMule Test](amule-test/README.md) | eD2k and Kad downloads with the amutorrent web interface |
 | [Automation](automation/README.md) | Docker event notifications, image monitoring, and container updates |
-| [Dockpeek](dockpeek/README.md) | Docker container overview through a restricted socket proxy |
 | [Forgejo](forgejo/README.md) | Private Git hosting with Postgres and SSH access |
 | [GitLab Runner](gitlab-runner/README.md) | Self-hosted GitLab CI runner using the Docker executor |
 | [Immich](immich/README.md) | Photo and video management |
+| [Immich Share](immich-share/README.md) | Public links and optional uploads through Immich Public Proxy |
 | [Infrastructure](infrastructure/README.md) | Reverse proxy, DDNS, authentication, and identity services |
 | [KaraKeep](karakeep/README.md) | Bookmarks and media organization |
 | [LAN frontends](lan-frontends/README.md) | Frontends exposed only on the local network |
@@ -72,7 +72,9 @@ Curated public Docker Compose stacks for a homelab, designed to stay consistent,
 Each public stack follows the same core conventions:
 
 - Consistent formatting and compose structure
-- Environment variable fallbacks
+- Use mappings for service environment variables and quote literal numbers and booleans
+- Supply example values for template variables and require deployment-specific settings explicitly
+- Pre-create persistent data paths for bind mounts with `create_host_path: false`
 - Standardized network naming
 - Clear documentation for setup and usage
 - Security-focused defaults for public or internal deployment

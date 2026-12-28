@@ -1,0 +1,47 @@
+name: immich-share
+
+x-ipp: &ipp-defaults
+  restart: unless-stopped
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  environment:
+    IMMICH_URL: ${IMMICH_URL:?Set IMMICH_URL}
+    PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:?Set PUBLIC_BASE_URL}
+    CONFIG: >-
+      {"ipp":{"showHomePage":false,"allowSlugLinks":true,"allowDownload":0,
+      "uploadUrl":"/upload","shareCacheTime":15,"upload":{"askName":true,
+      "maxFileSize":2048,"chunkSize":50,"byteBudget":10240}}}
+  expose:
+    - "3000"
+  networks:
+    - npm_network
+
+services:
+  immich-public-proxy:
+    <<: *ipp-defaults
+    container_name: ipp
+    image: alangrainger/immich-public-proxy:${IPP_VERSION:?Set IPP_VERSION}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-m", "4", "-o", "/dev/null", "http://127.0.0.1:3000/share/healthcheck"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+  immich-public-proxy-upload:
+    <<: *ipp-defaults
+    container_name: ipp-upload
+    image: alangrainger/immich-public-proxy-upload:${IPP_VERSION:?Set IPP_VERSION}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-m", "4", "-o", "/dev/null", "http://127.0.0.1:3000/healthcheck"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+networks:
+  npm_network:
+    external: true
