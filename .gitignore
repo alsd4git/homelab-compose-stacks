@@ -1,10 +1,26 @@
+# Local environments, private inventories and recovery files
 .env
-stack.env
+.env.*
+*.env
 !.env.example
+/.local/
+/.npm-local-backup/
+/.tmp-*/
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+*.tar.gz
+*.tgz
+*.key
+*.p12
+*.pfx
+*.pem
 .DS_Store
 .idea
 WIP
 repomix*
 
-# Inventario locale della flotta media. Non committare alcun file di questa directory.
+# Private media inventory and service configuration
 media/fleet/
+media/prowlarr-private/
