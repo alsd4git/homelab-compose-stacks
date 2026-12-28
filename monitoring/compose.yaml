@@ -152,12 +152,12 @@ services:
       - PUID=1000
       - PGID=1000
       - TZ=Europe/Rome
-      - DOCKER_MODS=linuxserver/mods:homeassistant-hacs
     # cap_add: #cap_add is not needed when using privileged: true
     #   - NET_ADMIN
     #   - NET_RAW
     volumes:
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/homeassistant/config:/config
+      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/homeassistant/media:/media
       # Bluetooth requires BlueZ and the system D-Bus on the host.
       - /run/dbus:/run/dbus:ro
     ports:

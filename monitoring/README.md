@@ -114,7 +114,7 @@ The services on `npm_network` are intended to be reverse-proxied through Nginx P
 1. Create the data directories:
 
    ```bash
-   mkdir -p ${DOCKER_DATA_BASEFOLDER}/{beszel,homeassistant,homebox,homepage,netalertx,scrutiny,speedtest-tracker,wyl2,glances}
+   mkdir -p ${DOCKER_DATA_BASEFOLDER}/{beszel,homeassistant/{config,media},homebox,homepage,netalertx,scrutiny,speedtest-tracker,wyl2,glances}
    ```
 
 2. Create the private Homepage config directory:
@@ -172,6 +172,7 @@ These services can talk to the Docker daemon and should only be run in trusted n
 
 - `beszel-agent` uses `network_mode: host` for host visibility.
 - `homeassistant` uses `network_mode: host` and `privileged: true` for Bluetooth and device discovery.
+- Home Assistant stores configuration in `/config` and persistent media in `/media`. Back up both directories. Install and maintain HACS separately if needed.
 - `netalertx` and `watchyourlan` use `network_mode: host` for LAN scanning.
 - `dashdot` uses `privileged: true` for host metrics.
 - `scrutiny` needs `SYS_RAWIO` and device access to read disk health.
