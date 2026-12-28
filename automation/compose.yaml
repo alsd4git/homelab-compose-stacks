@@ -27,8 +27,16 @@ services:
     command: serve
     hostname: Docker-DIUN-Notifier
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/diun/data:/data
-      - /var/run/docker.sock:/var/run/docker.sock
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/diun/data
+        target: /data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        bind:
+          create_host_path: false
       - type: bind
         source: ${DOCKER_CONFIG_FILE:-/opt/docker/config/registry.json}
         target: /root/.docker/config.json
@@ -38,12 +46,12 @@ services:
     environment:
       TZ: Europe/Rome
       LOG_LEVEL: info
-      LOG_JSON: false
-      DIUN_WATCH_WORKERS: 20
-      DIUN_WATCH_SCHEDULE: 0 */6 * * *
+      LOG_JSON: "false"
+      DIUN_WATCH_WORKERS: "20"
+      DIUN_WATCH_SCHEDULE: "0 */6 * * *"
       DIUN_WATCH_JITTER: 30s
-      DIUN_PROVIDERS_DOCKER: true
-      DIUN_PROVIDERS_DOCKER_WATCHBYDEFAULT: true
+      DIUN_PROVIDERS_DOCKER: "true"
+      DIUN_PROVIDERS_DOCKER_WATCHBYDEFAULT: "true"
       DIUN_NOTIF_TELEGRAM_TOKEN: ${TELEGRAM_BOT_TOKEN}
       DIUN_NOTIF_TELEGRAM_CHATIDS: ${TELEGRAM_CHAT_ID}
       # > (Folded Style): preserve line breaks but removes whitespace
@@ -65,7 +73,12 @@ services:
     container_name: docker-telegram-notifier
     image: lorcas/docker-telegram-notifier:latest
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        read_only: true
+        bind:
+          create_host_path: false
     environment:
       TELEGRAM_NOTIFIER_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
       TELEGRAM_NOTIFIER_CHAT_ID: ${TELEGRAM_CHAT_ID}
@@ -76,7 +89,11 @@ services:
     image: nickfedor/watchtower:latest
     hostname: Docker-Watchtower-Notifier
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        bind:
+          create_host_path: false
       - type: bind
         source: ${DOCKER_CONFIG_FILE:-/opt/docker/config/registry.json}
         target: /config.json
@@ -85,9 +102,9 @@ services:
           create_host_path: false
     environment:
       TZ: Europe/Rome
-      WATCHTOWER_CLEANUP: true
-      WATCHTOWER_NOTIFICATION_REPORT: true
-      WATCHTOWER_SCHEDULE: 0 0 13 * * 1,3,5
+      WATCHTOWER_CLEANUP: "true"
+      WATCHTOWER_NOTIFICATION_REPORT: "true"
+      WATCHTOWER_SCHEDULE: "0 0 13 * * 1,3,5"
       #WATCHTOWER_RUN_ONCE: "true" #per testing, lancia una volta e si chiude
       WATCHTOWER_NOTIFICATION_URL: |
         telegram://${TELEGRAM_BOT_TOKEN}@telegram/?channels=${TELEGRAM_CHAT_ID}&parsemode=html&preview=false

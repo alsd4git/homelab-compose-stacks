@@ -17,7 +17,11 @@ services:
     image: ghcr.io/savvymeat/aw-downloader:dev
     container_name: aw-downloader
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/aw-downloader:/app/storage
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/aw-downloader
+        target: /app/storage
+        bind:
+          create_host_path: false
       - type: bind
         source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}/anime
         target: /media/anime
@@ -29,7 +33,7 @@ services:
         bind:
           create_host_path: false
     environment:
-      - APP_KEY=${AW_APP_KEY}
+      APP_KEY: "${AW_APP_KEY}"
     expose:
       - 6547 # Web UI (internal, for reverse proxy or internal access)
     restart: unless-stopped
@@ -50,7 +54,11 @@ services:
         read_only: true
         bind:
           create_host_path: false
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/cinerr:/data
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/cinerr
+        target: /data
+        bind:
+          create_host_path: false
     networks:
       - media_network
       - npm_network
@@ -62,11 +70,15 @@ services:
     expose:
       - 8080 # Web UI (internal, for reverse proxy or internal access)
     environment:
-      - PGID=1000
-      - PUID=1000
-      - TZ=UTC
+      PGID: "1000"
+      PUID: "1000"
+      TZ: "UTC"
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/medialyze/config:/config
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/medialyze/config
+        target: /config
+        bind:
+          create_host_path: false
       - type: bind
         source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}
         target: /media
@@ -84,15 +96,19 @@ services:
     expose:
       - 8877 # Web UI/API (internal, for reverse proxy or internal access)
     environment:
-      - TZ=Europe/Rome
-      - PUID=1000
-      - PGID=1000
+      TZ: "Europe/Rome"
+      PUID: "1000"
+      PGID: "1000"
       # Houndarr is served exclusively behind the HTTPS NPM proxy host.
-      - HOUNDARR_SECURE_COOKIES=true
+      HOUNDARR_SECURE_COOKIES: "true"
       # Set this to the npm_network subnet, not a broad private range.
-      - HOUNDARR_TRUSTED_PROXIES=${HOUNDARR_TRUSTED_PROXIES:?HOUNDARR_TRUSTED_PROXIES must be set}
+      HOUNDARR_TRUSTED_PROXIES: "${HOUNDARR_TRUSTED_PROXIES:?HOUNDARR_TRUSTED_PROXIES must be set}"
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/houndarr:/data
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/houndarr
+        target: /data
+        bind:
+          create_host_path: false
     networks:
       - media_network
       - npm_network
@@ -121,11 +137,15 @@ services:
       - 8096 # rimossi 8920 (HTTPS off) e 7359/udp (broadcast non passa il bridge)
     environment:
       # Check PUID and PGID against the owner of the config and media on the host.
-      - PUID=1000
-      - PGID=1000
-      - TZ=Europe/Rome
+      PUID: "1000"
+      PGID: "1000"
+      TZ: "Europe/Rome"
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/jellyfin/library:/config
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/jellyfin/library
+        target: /config
+        bind:
+          create_host_path: false
       - type: bind
         source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}
         target: /media
@@ -160,11 +180,15 @@ services:
     expose:
       - 5055 # Web UI (internal, for reverse proxy or internal access)
     environment:
-      - LOG_LEVEL=info
-      - TZ=Europe/Rome
+      LOG_LEVEL: "info"
+      TZ: "Europe/Rome"
     user: "1000:1000"
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/jellyseerr/config:/app/config
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/jellyseerr/config
+        target: /app/config
+        bind:
+          create_host_path: false
     networks:
       - media_network
       - npm_network
@@ -178,11 +202,15 @@ services:
     expose:
       - 9696 # Web UI/API (internal, for reverse proxy or internal access)
     environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Etc/UTC
+      PUID: "1000"
+      PGID: "1000"
+      TZ: "Etc/UTC"
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/prowlarr:/config
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/prowlarr
+        target: /config
+        bind:
+          create_host_path: false
     networks:
       - media_network
       - pihole_network
@@ -201,14 +229,18 @@ services:
       - 6881 # Torrent (TCP, internal, for internal container communication)
       - 6881/udp # Torrent (UDP, internal, for internal container communication)
     environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Europe/Rome
-      - WEBUI_PORT=8003
-      - TORRENTING_PORT=6881
-      - DOCKER_MODS=ghcr.io/gabe565/linuxserver-mod-vuetorrent
+      PUID: "1000"
+      PGID: "1000"
+      TZ: "Europe/Rome"
+      WEBUI_PORT: "8003"
+      TORRENTING_PORT: "6881"
+      DOCKER_MODS: "ghcr.io/gabe565/linuxserver-mod-vuetorrent"
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/qbittorrent/config:/config
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/qbittorrent/config
+        target: /config
+        bind:
+          create_host_path: false
       - type: bind
         source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}/downloads
         target: /downloads
@@ -228,32 +260,36 @@ services:
     expose:
       - 8181 # Web UI/API (internal, for reverse proxy or internal access)
     environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Europe/Rome
-      - QBITTORRENT_USERNAME=${QBITTORRENT_USERNAME}
-      - QBITTORRENT_PASSWORD=${QBITTORRENT_PASSWORD}
-      - QBT_WEB_SERVER=true
-      - QBT_PORT=8181
-      - QBT_CONFIG_DIR=/config
-      - QBT_RUN=false
+      PUID: "1000"
+      PGID: "1000"
+      TZ: "Europe/Rome"
+      QBITTORRENT_USERNAME: "${QBITTORRENT_USERNAME}"
+      QBITTORRENT_PASSWORD: "${QBITTORRENT_PASSWORD}"
+      QBT_WEB_SERVER: "true"
+      QBT_PORT: "8181"
+      QBT_CONFIG_DIR: "/config"
+      QBT_RUN: "false"
       # Run hourly so tracker tags and their per-torrent limits are applied promptly.
-      - QBT_SCHEDULE=60
-      - QBT_STARTUP_DELAY=120
+      QBT_SCHEDULE: "60"
+      QBT_STARTUP_DELAY: "120"
       # Rechecks remain manual to avoid recurring disk I/O and changes to seeding state.
-      - QBT_RECHECK=false
-      - QBT_CAT_UPDATE=false
-      - QBT_TAG_UPDATE=true
-      - QBT_REM_UNREGISTERED=false
-      - QBT_REM_ORPHANED=false
-      - QBT_TAG_TRACKER_ERROR=true
-      - QBT_TAG_NOHARDLINKS=true
-      - QBT_SHARE_LIMITS=true
-      - QBT_SKIP_CLEANUP=true
-      - QBT_DRY_RUN=false
-      - QBT_LOG_LEVEL=INFO
+      QBT_RECHECK: "false"
+      QBT_CAT_UPDATE: "false"
+      QBT_TAG_UPDATE: "true"
+      QBT_REM_UNREGISTERED: "false"
+      QBT_REM_ORPHANED: "false"
+      QBT_TAG_TRACKER_ERROR: "true"
+      QBT_TAG_NOHARDLINKS: "true"
+      QBT_SHARE_LIMITS: "true"
+      QBT_SKIP_CLEANUP: "true"
+      QBT_DRY_RUN: "false"
+      QBT_LOG_LEVEL: "INFO"
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/qbit-manage:/config
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/qbit-manage
+        target: /config
+        bind:
+          create_host_path: false
       - type: bind
         source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}/downloads
         target: /downloads
@@ -277,11 +313,15 @@ services:
     expose:
       - 7878 # Web UI/API (internal, for reverse proxy or internal access)
     environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Europe/Rome
+      PUID: "1000"
+      PGID: "1000"
+      TZ: "Europe/Rome"
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/radarr:/config
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/radarr
+        target: /config
+        bind:
+          create_host_path: false
       - type: bind
         source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}
         target: /media
@@ -298,11 +338,15 @@ services:
     expose:
       - 8989 # Web UI/API (internal, for reverse proxy or internal access)
     environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Europe/Rome
+      PUID: "1000"
+      PGID: "1000"
+      TZ: "Europe/Rome"
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/sonarr/config:/config
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/sonarr/config
+        target: /config
+        bind:
+          create_host_path: false
       - type: bind
         source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}
         target: /media
@@ -323,10 +367,14 @@ services:
     user: "1000:1000"
     restart: unless-stopped
     environment:
-      - TZ=Europe/Rome
-      - RECYCLARR_API_KEY=${RECYCLARR_API_KEY:?Set a private Recyclarr API key}
+      TZ: "Europe/Rome"
+      RECYCLARR_API_KEY: "${RECYCLARR_API_KEY:?Set a private Recyclarr API key}"
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/recyclarr:/config
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/recyclarr
+        target: /config
+        bind:
+          create_host_path: false
     networks:
       - media_network
 
@@ -337,35 +385,47 @@ services:
     expose:
       - 8000 # Web UI (internal, for reverse proxy or internal access)
     environment:
-      - DJANGO_DEBUG=false
-      - DJANGO_DB_DIR=/app/data
-      - DJANGO_SECRET_KEY=${VIBRAVID_DJANGO_SECRET_KEY:?VIBRAVID_DJANGO_SECRET_KEY must be set}
-      - TZ=Europe/Rome
+      DJANGO_DEBUG: "false"
+      DJANGO_DB_DIR: "/app/data"
+      DJANGO_SECRET_KEY: "${VIBRAVID_DJANGO_SECRET_KEY:?VIBRAVID_DJANGO_SECRET_KEY must be set}"
+      TZ: "Europe/Rome"
       # Leave PUID and PGID unset to avoid recursively changing media ownership.
-      - VIBRAVID_OUTPUT_ROOT=/app/Video
+      VIBRAVID_OUTPUT_ROOT: "/app/Video"
       # Trust the public HTTPS origin served by Nginx Proxy Manager.
-      - ALLOWED_HOSTS=${VIBRAVID_PUBLIC_HOST:?VIBRAVID_PUBLIC_HOST must be set},localhost,127.0.0.1,vibravid
-      - CSRF_TRUSTED_ORIGINS=https://${VIBRAVID_PUBLIC_HOST:?VIBRAVID_PUBLIC_HOST must be set}
-      - USE_X_FORWARDED_HOST=true
-      - SECURE_PROXY_SSL_HEADER_ENABLED=true
-      - CSRF_COOKIE_SECURE=true
-      - SESSION_COOKIE_SECURE=true
+      ALLOWED_HOSTS: "${VIBRAVID_PUBLIC_HOST:?VIBRAVID_PUBLIC_HOST must be set},localhost,127.0.0.1,vibravid"
+      CSRF_TRUSTED_ORIGINS: "https://${VIBRAVID_PUBLIC_HOST:?VIBRAVID_PUBLIC_HOST must be set}"
+      USE_X_FORWARDED_HOST: "true"
+      SECURE_PROXY_SSL_HEADER_ENABLED: "true"
+      CSRF_COOKIE_SECURE: "true"
+      SESSION_COOKIE_SECURE: "true"
       # Sonarr and Radarr use polling and webhooks. Seerr webhooks stay disabled.
-      - USE_ARR_SERVICES=true
-      - ENABLE_ARR_POLLING=true
-      - ENABLE_SEERR_WEBHOOK=false
-      - ENABLE_SONARR_WEBHOOK=true
-      - ENABLE_RADARR_WEBHOOK=true
-      - SONARR_URL=http://sonarr:8989
-      - SONARR_API_KEY=${SONARR_API_KEY:?SONARR_API_KEY must be set}
-      - RADARR_URL=http://radarr:7878
-      - RADARR_API_KEY=${RADARR_API_KEY:?RADARR_API_KEY must be set}
+      USE_ARR_SERVICES: "true"
+      ENABLE_ARR_POLLING: "true"
+      ENABLE_SEERR_WEBHOOK: "false"
+      ENABLE_SONARR_WEBHOOK: "true"
+      ENABLE_RADARR_WEBHOOK: "true"
+      SONARR_URL: "http://sonarr:8989"
+      SONARR_API_KEY: "${SONARR_API_KEY:?SONARR_API_KEY must be set}"
+      RADARR_URL: "http://radarr:7878"
+      RADARR_API_KEY: "${RADARR_API_KEY:?RADARR_API_KEY must be set}"
       # Try localized TMDB titles, Italian first, when searching for Arr requests.
-      - TMDB_API_KEY=${TMDB_API_KEY:-}
+      TMDB_API_KEY: "${TMDB_API_KEY:-}"
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/vibravid/data:/app/data
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/vibravid/logs:/app/logs
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/vibravid/config:/app/Conf
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/vibravid/data
+        target: /app/data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/vibravid/logs
+        target: /app/logs
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/vibravid/config
+        target: /app/Conf
+        bind:
+          create_host_path: false
       - type: bind
         source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}
         target: /app/Video

@@ -34,7 +34,7 @@ name: infrastructure
 services:
   ddns-updater:
     container_name: ddns-updater
-    image: qmcgaw/ddns-updater
+    image: qmcgaw/ddns-updater:latest
     dns:
       - 1.1.1.1
     expose:
@@ -58,9 +58,9 @@ services:
       PUBLICIP_DNS_PROVIDERS: all
       PUBLICIP_DNS_TIMEOUT: 3s
       HTTP_TIMEOUT: 10s
-      LISTENING_PORT: 8000
+      LISTENING_PORT: "8000"
       ROOT_URL: /
-      BACKUP_PERIOD: 0
+      BACKUP_PERIOD: "0"
       BACKUP_DIRECTORY: /updater/data
       LOG_LEVEL: info
       LOG_CALLER: hidden
@@ -85,9 +85,9 @@ services:
       - 443 # Internal HTTPS port for reverse proxy or internal access
       - 81 # Internal Admin Web port for reverse proxy or internal access
     environment:
-      DISABLE_IPV6: true # Disable IPv6 support in Nginx
-      PUID: 1000 # Process UID (user ID for file permissions)
-      PGID: 1000 # Process GID (group ID for file permissions)
+      DISABLE_IPV6: "true" # Disable IPv6 support in Nginx
+      PUID: "1000" # Process UID (user ID for file permissions)
+      PGID: "1000" # Process GID (group ID for file permissions)
     volumes:
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/NPM/data:/data
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/NPM/deploy:/data/deploy:ro
@@ -104,7 +104,7 @@ services:
 
   step-ca:
     container_name: step-ca
-    image: smallstep/step-ca
+    image: smallstep/step-ca:latest
     restart: unless-stopped
     ports:
       - 9001:9000 # Step CA API (external mapping)
@@ -131,16 +131,16 @@ services:
     expose:
       - 3000 # Internal TinyAuth port for reverse proxy or internal access
     environment:
-      - TINYAUTH_APPURL=https://tinyauth.${YOUR_DOMAIN:-example.com}
-      - TINYAUTH_OAUTH_AUTOREDIRECT=pocketid
-      - TINYAUTH_OAUTH_PROVIDERS_POCKETID_CLIENTID=${TINYAUTH_OAUTH_PROVIDERS_POCKETID_CLIENTID}
-      - TINYAUTH_OAUTH_PROVIDERS_POCKETID_CLIENTSECRET=${TINYAUTH_OAUTH_PROVIDERS_POCKETID_CLIENTSECRET}
-      - TINYAUTH_OAUTH_PROVIDERS_POCKETID_AUTHURL=https://pocket-id.${YOUR_DOMAIN:-example.com}/authorize
-      - TINYAUTH_OAUTH_PROVIDERS_POCKETID_TOKENURL=https://pocket-id.${YOUR_DOMAIN:-example.com}/api/oidc/token
-      - TINYAUTH_OAUTH_PROVIDERS_POCKETID_USERINFOURL=https://pocket-id.${YOUR_DOMAIN:-example.com}/api/oidc/userinfo
-      - TINYAUTH_OAUTH_PROVIDERS_POCKETID_SCOPES=openid email profile groups
-      - TINYAUTH_OAUTH_PROVIDERS_POCKETID_NAME=Pocket ID
-      - TINYAUTH_OAUTH_PROVIDERS_POCKETID_REDIRECTURL=https://tinyauth.${YOUR_DOMAIN:-example.com}/api/oauth/callback/pocketid
+      TINYAUTH_APPURL: "https://tinyauth.${YOUR_DOMAIN:-example.com}"
+      TINYAUTH_OAUTH_AUTOREDIRECT: "pocketid"
+      TINYAUTH_OAUTH_PROVIDERS_POCKETID_CLIENTID: "${TINYAUTH_OAUTH_PROVIDERS_POCKETID_CLIENTID}"
+      TINYAUTH_OAUTH_PROVIDERS_POCKETID_CLIENTSECRET: "${TINYAUTH_OAUTH_PROVIDERS_POCKETID_CLIENTSECRET}"
+      TINYAUTH_OAUTH_PROVIDERS_POCKETID_AUTHURL: "https://pocket-id.${YOUR_DOMAIN:-example.com}/authorize"
+      TINYAUTH_OAUTH_PROVIDERS_POCKETID_TOKENURL: "https://pocket-id.${YOUR_DOMAIN:-example.com}/api/oidc/token"
+      TINYAUTH_OAUTH_PROVIDERS_POCKETID_USERINFOURL: "https://pocket-id.${YOUR_DOMAIN:-example.com}/api/oidc/userinfo"
+      TINYAUTH_OAUTH_PROVIDERS_POCKETID_SCOPES: "openid email profile groups"
+      TINYAUTH_OAUTH_PROVIDERS_POCKETID_NAME: "Pocket ID"
+      TINYAUTH_OAUTH_PROVIDERS_POCKETID_REDIRECTURL: "https://tinyauth.${YOUR_DOMAIN:-example.com}/api/oauth/callback/pocketid"
     volumes:
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/tinyauth/data:/data
     networks:
@@ -179,8 +179,8 @@ services:
     volumes:
       - vaultls-data:/app/data
     environment:
-      - VAULTLS_API_SECRET=${VAULTLS_API_SECRET} # openssl rand -base64 32
-      - VAULTLS_URL=${VAULTLS_URL}
+      VAULTLS_API_SECRET: "${VAULTLS_API_SECRET}" # openssl rand -base64 32
+      VAULTLS_URL: "${VAULTLS_URL}"
     restart: unless-stopped
     networks:
       - npm_network

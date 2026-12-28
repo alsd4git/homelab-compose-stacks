@@ -34,8 +34,16 @@ services:
         target: /romm/library/bios
         bind:
           create_host_path: false
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/romm/assets:/romm/assets # Uploaded saves, states, etc.
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/romm/config:/romm/config # (Optional) Path where config.yml is stored
+      - type: bind # Uploaded saves, states, etc.
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/romm/assets
+        target: /romm/assets
+        bind:
+          create_host_path: false
+      - type: bind # (Optional) Path where config.yml is stored
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/romm/config
+        target: /romm/config
+        bind:
+          create_host_path: false
     expose:
       - 8080 # Web UI (internal, for reverse proxy or internal access)
     depends_on:

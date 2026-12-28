@@ -74,7 +74,8 @@ only after observing CPU, memory, and swap pressure during an import.
 
 ## Usage
 
-1. Configure your environment variables
+1. Configure your environment variables. Prepare the directories specified by
+   `UPLOAD_LOCATION` and `DB_DATA_LOCATION` on the correct disks before deployment.
 2. Deploy the stack:
 
    ```bash

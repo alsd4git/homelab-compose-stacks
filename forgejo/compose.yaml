@@ -15,8 +15,8 @@ services:
       # Set the host LAN address to allow SSH from other machines.
       - "${FORGEJO_SSH_BIND_IP:-127.0.0.1}:${FORGEJO_SSH_PORT:-2222}:${FORGEJO_SSH_PORT:-2222}"
     environment:
-      USER_UID: 1000
-      USER_GID: 1000
+      USER_UID: "1000"
+      USER_GID: "1000"
       FORGEJO__database__DB_TYPE: postgres
       FORGEJO__database__HOST: postgres:5432
       FORGEJO__database__NAME: ${FORGEJO_DB_NAME:-forgejo}
@@ -40,8 +40,17 @@ services:
       FORGEJO__repository__ENABLE_PUSH_CREATE_ORG: ${FORGEJO_ENABLE_PUSH_CREATE_ORG:-true}
       FORGEJO__admin__DISABLE_REGULAR_ORG_CREATION: ${FORGEJO_DISABLE_REGULAR_ORG_CREATION:-true}
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/forgejo/data:/var/lib/gitea
-      - /etc/localtime:/etc/localtime:ro
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/forgejo/data
+        target: /var/lib/gitea
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /etc/localtime
+        target: /etc/localtime
+        read_only: true
+        bind:
+          create_host_path: false
     networks:
       - forgejo_network
       - npm_network

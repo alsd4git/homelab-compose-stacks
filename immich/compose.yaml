@@ -8,6 +8,7 @@
 # https://github.com/immich-app/immich/releases/latest/download/docker-compose.yml
 #
 # Local changes made to this file:
+# - Require existing upload, database and host time paths for bind mounts
 # - Use stack.env so runtime variables stay aligned with the Portainer stack env
 # - Add IMMICH_HOST, npm_network, and an internal web-port expose for NPM
 # - Run the server as UID/GID 1000 and disable Watchtower updates
@@ -38,13 +39,18 @@ services:
     #   file: hwaccel.transcoding.yml
     #   service: cpu # set to one of [nvenc, quicksync, rkmpp, vaapi, vaapi-wsl] for accelerated transcoding
     volumes:
-      # Do not edit the next line. If you want to change the media storage location on your system, edit the value of UPLOAD_LOCATION in the .env file
+      # Set UPLOAD_LOCATION in .env and prepare the directory before deployment.
       - type: bind
         source: ${UPLOAD_LOCATION}
         target: /data
         bind:
           create_host_path: false
-      - /etc/localtime:/etc/localtime:ro
+      - type: bind
+        source: /etc/localtime
+        target: /etc/localtime
+        read_only: true
+        bind:
+          create_host_path: false
     env_file:
       - stack.env
     environment:
@@ -116,8 +122,12 @@ services:
       # Uncomment the DB_STORAGE_TYPE: 'HDD' var if your database isn't stored on SSDs
       # DB_STORAGE_TYPE: 'HDD'
     volumes:
-      # Do not edit the next line. If you want to change the database storage location on your system, edit the value of DB_DATA_LOCATION in the .env file
-      - ${DB_DATA_LOCATION}:/var/lib/postgresql/data
+      # Set DB_DATA_LOCATION in .env and prepare the directory before deployment.
+      - type: bind
+        source: ${DB_DATA_LOCATION}
+        target: /var/lib/postgresql/data
+        bind:
+          create_host_path: false
     shm_size: 128mb
     restart: always
     labels:

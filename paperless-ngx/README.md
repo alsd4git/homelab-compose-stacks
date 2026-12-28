@@ -57,7 +57,8 @@ This stack requires a `.env` file for configuration. A complete and recommended 
    - Copy the `.env.example` to `.env`.
    - Set `DOCKER_DATA_BASEFOLDER` and a unique `PAPERLESS_SECRET_KEY` as
      described above.
-2. Deploy the stack:
+2. Create the `consume` and `export` directories under
+   `${DOCKER_DATA_BASEFOLDER}/paperless-ngx` with permissions for Paperless, then deploy:
 
    ```bash
    docker compose up -d

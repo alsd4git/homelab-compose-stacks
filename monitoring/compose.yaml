@@ -53,8 +53,16 @@ services:
     environment:
       APP_URL: ${BESZEL_APP_URL:-https://beszel.${PUBLIC_DOMAIN:-example.com}/}
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/beszel/beszel_data:/beszel_data
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/beszel/beszel_socket:/beszel_socket
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/beszel/beszel_data
+        target: /beszel_data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/beszel/beszel_socket
+        target: /beszel_socket
+        bind:
+          create_host_path: false
     networks:
       - npm_network
 
@@ -64,9 +72,22 @@ services:
     restart: unless-stopped
     network_mode: host
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/beszel/beszel_agent_data:/var/lib/beszel-agent
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/beszel/beszel_socket:/beszel_socket
-      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/beszel/beszel_agent_data
+        target: /var/lib/beszel-agent
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/beszel/beszel_socket
+        target: /beszel_socket
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        read_only: true
+        bind:
+          create_host_path: false
       # To monitor another filesystem, mount a directory from it under /extra-filesystems.
       # - /mnt/disk/.beszel:/extra-filesystems/sda1:ro
     environment:
@@ -95,7 +116,12 @@ services:
           temps:
             enabled: true
     volumes:
-      - /:/mnt/host:ro
+      - type: bind
+        source: /
+        target: /mnt/host
+        read_only: true
+        bind:
+          create_host_path: false
     networks:
       - npm_network
 
@@ -106,10 +132,14 @@ services:
     expose:
       - 8080 # Web UI (internal, for reverse proxy or internal access)
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        bind:
+          create_host_path: false
     environment:
-      - DOZZLE_ENABLE_ACTIONS=true
-      - DOZZLE_ENABLE_SHELL=true
+      DOZZLE_ENABLE_ACTIONS: "true"
+      DOZZLE_ENABLE_SHELL: "true"
     networks:
       - npm_network
 
@@ -127,18 +157,38 @@ services:
         target: /etc/glances.conf
         bind:
           create_host_path: false
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}:/mnt/data:ro
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}
+        target: /mnt/data
+        read_only: true
+        bind:
+          create_host_path: false
       - type: bind
         source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}
         target: /mnt/media
         read_only: true
         bind:
           create_host_path: false
-      - /home:/fs/home:ro
-      - /etc/os-release:/etc/os-release:ro
-      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - type: bind
+        source: /home
+        target: /fs/home
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /etc/os-release
+        target: /etc/os-release
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        read_only: true
+        bind:
+          create_host_path: false
     environment:
-      - GLANCES_OPT=-w
+      GLANCES_OPT: "-w"
     networks:
       - npm_network
 
@@ -149,17 +199,26 @@ services:
     network_mode: host
     privileged: true # Required for Bluetooth
     environment:
-      - PUID=1000
-      - PGID=1000
-      - TZ=Europe/Rome
+      PUID: "1000"
+      PGID: "1000"
+      TZ: "Europe/Rome"
     # cap_add: #cap_add is not needed when using privileged: true
     #   - NET_ADMIN
     #   - NET_RAW
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/homeassistant/config:/config
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/homeassistant/config
+        target: /config
+        bind:
+          create_host_path: false
       - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/homeassistant/media:/media
       # Bluetooth requires BlueZ and the system D-Bus on the host.
-      - /run/dbus:/run/dbus:ro
+      - type: bind
+        source: /run/dbus
+        target: /run/dbus
+        read_only: true
+        bind:
+          create_host_path: false
     ports:
       - 8123:8123 # Web UI (external mapping)
     expose:
@@ -172,36 +231,50 @@ services:
     depends_on:
       - homepage-socket-proxy
     environment:
-      - HOMEPAGE_ALLOWED_HOSTS=homepage.${PUBLIC_DOMAIN:-example.com},homepage:3000,localhost:3000,127.0.0.1:3000
-      - HOMEPAGE_VAR_PUBLIC_DOMAIN=${PUBLIC_DOMAIN:-example.com}
-      - HOMEPAGE_VAR_PIHOLE_PASSWORD=${PIHOLE_PASSWORD}
-      - HOMEPAGE_VAR_PORTAINER_API_KEY=${PORTAINER_API_KEY}
-      - HOMEPAGE_VAR_NPM_EMAIL=${NPM_EMAIL}
-      - HOMEPAGE_VAR_NPM_PASSWORD=${NPM_PASSWORD}
-      - HOMEPAGE_VAR_BESZEL_USERNAME=${BESZEL_USERNAME}
-      - HOMEPAGE_VAR_BESZEL_PASSWORD=${BESZEL_PASSWORD}
-      - HOMEPAGE_VAR_JELLYFIN_API_KEY=${JELLYFIN_API_KEY}
-      - HOMEPAGE_VAR_SEERR_API_KEY=${SEERR_API_KEY}
-      - HOMEPAGE_VAR_PROWLARR_API_KEY=${PROWLARR_API_KEY}
-      - HOMEPAGE_VAR_RADARR_API_KEY=${RADARR_API_KEY}
-      - HOMEPAGE_VAR_SONARR_API_KEY=${SONARR_API_KEY}
-      - HOMEPAGE_VAR_QBITTORRENT_USERNAME=${QBITTORRENT_USERNAME}
-      - HOMEPAGE_VAR_QBITTORRENT_PASSWORD=${QBITTORRENT_PASSWORD}
-      - HOMEPAGE_VAR_IMMICH_API_KEY=${IMMICH_API_KEY}
-      - HOMEPAGE_VAR_TRACEARR_API_KEY=${TRACEARR_API_KEY}
-      - HOMEPAGE_VAR_SPEEDTEST_TRACKER_API_TOKEN=${SPEEDTEST_TRACKER_API_TOKEN}
+      HOMEPAGE_ALLOWED_HOSTS: "homepage.${PUBLIC_DOMAIN:-example.com},homepage:3000,localhost:3000,127.0.0.1:3000"
+      HOMEPAGE_VAR_PUBLIC_DOMAIN: "${PUBLIC_DOMAIN:-example.com}"
+      HOMEPAGE_VAR_PIHOLE_PASSWORD: "${PIHOLE_PASSWORD}"
+      HOMEPAGE_VAR_PORTAINER_API_KEY: "${PORTAINER_API_KEY}"
+      HOMEPAGE_VAR_NPM_EMAIL: "${NPM_EMAIL}"
+      HOMEPAGE_VAR_NPM_PASSWORD: "${NPM_PASSWORD}"
+      HOMEPAGE_VAR_BESZEL_USERNAME: "${BESZEL_USERNAME}"
+      HOMEPAGE_VAR_BESZEL_PASSWORD: "${BESZEL_PASSWORD}"
+      HOMEPAGE_VAR_JELLYFIN_API_KEY: "${JELLYFIN_API_KEY}"
+      HOMEPAGE_VAR_SEERR_API_KEY: "${SEERR_API_KEY}"
+      HOMEPAGE_VAR_PROWLARR_API_KEY: "${PROWLARR_API_KEY}"
+      HOMEPAGE_VAR_RADARR_API_KEY: "${RADARR_API_KEY}"
+      HOMEPAGE_VAR_SONARR_API_KEY: "${SONARR_API_KEY}"
+      HOMEPAGE_VAR_QBITTORRENT_USERNAME: "${QBITTORRENT_USERNAME}"
+      HOMEPAGE_VAR_QBITTORRENT_PASSWORD: "${QBITTORRENT_PASSWORD}"
+      HOMEPAGE_VAR_IMMICH_API_KEY: "${IMMICH_API_KEY}"
+      HOMEPAGE_VAR_TRACEARR_API_KEY: "${TRACEARR_API_KEY}"
+      HOMEPAGE_VAR_SPEEDTEST_TRACKER_API_TOKEN: "${SPEEDTEST_TRACKER_API_TOKEN}"
     expose:
       - 3000 # Web UI (internal, for reverse proxy or internal access)
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/homepage/config:/app/config
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}:/mnt/data:ro
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/homepage/config
+        target: /app/config
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}
+        target: /mnt/data
+        read_only: true
+        bind:
+          create_host_path: false
       - type: bind
         source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}
         target: /mnt/media
         read_only: true
         bind:
           create_host_path: false
-      - /sys:/sys:ro
+      - type: bind
+        source: /sys
+        target: /sys
+        read_only: true
+        bind:
+          create_host_path: false
     networks:
       - npm_network
       - homepage_docker_monitoring
@@ -213,13 +286,17 @@ services:
     expose:
       - 7745 # Web UI (internal, for reverse proxy or internal access)
     environment:
-      - HBOX_LOG_LEVEL=info
-      - HBOX_LOG_FORMAT=text
-      - HBOX_WEB_MAX_UPLOAD_SIZE=10
-      - HBOX_OPTIONS_ALLOW_REGISTRATION=false
-      - HBOX_AUTH_API_KEY_PEPPER=${HBOX_AUTH_API_KEY_PEPPER}
+      HBOX_LOG_LEVEL: "info"
+      HBOX_LOG_FORMAT: "text"
+      HBOX_WEB_MAX_UPLOAD_SIZE: "10"
+      HBOX_OPTIONS_ALLOW_REGISTRATION: "false"
+      HBOX_AUTH_API_KEY_PEPPER: "${HBOX_AUTH_API_KEY_PEPPER}"
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/homebox:/data
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/homebox
+        target: /data
+        bind:
+          create_host_path: false
     user: "1000:1000"
     networks:
       - npm_network
@@ -241,16 +318,25 @@ services:
       - SETGID
     environment:
       # Runtime user after the entrypoint prepares writable paths.
-      - PUID=${NETALERTX_UID:-20211}
-      - PGID=${NETALERTX_GID:-20211}
-      - LISTEN_ADDR=${LISTEN_ADDR:-0.0.0.0}
-      - PORT=20211
-      - GRAPHQL_PORT=${GRAPHQL_PORT:-20212}
-      - ALWAYS_FRESH_INSTALL=${ALWAYS_FRESH_INSTALL:-false}
-      - NETALERTX_DEBUG=${NETALERTX_DEBUG:-0}
+      PUID: "${NETALERTX_UID:-20211}"
+      PGID: "${NETALERTX_GID:-20211}"
+      LISTEN_ADDR: "${LISTEN_ADDR:-0.0.0.0}"
+      PORT: "20211"
+      GRAPHQL_PORT: "${GRAPHQL_PORT:-20212}"
+      ALWAYS_FRESH_INSTALL: "${ALWAYS_FRESH_INSTALL:-false}"
+      NETALERTX_DEBUG: "${NETALERTX_DEBUG:-0}"
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/netalertx/data:/data
-      - /etc/localtime:/etc/localtime:ro
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/netalertx/data
+        target: /data
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /etc/localtime
+        target: /etc/localtime
+        read_only: true
+        bind:
+          create_host_path: false
     tmpfs:
       - "/tmp:uid=0,gid=0,mode=1700,rw,noexec,nosuid,nodev,async,noatime,nodiratime"
     mem_limit: 2048m
@@ -276,9 +362,22 @@ services:
     stdin_open: true
     tty: true
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/scrutiny/config:/opt/scrutiny/config
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/scrutiny/influxdb2:/opt/scrutiny/influxdb
-      - /run/udev:/run/udev:ro
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/scrutiny/config
+        target: /opt/scrutiny/config
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/scrutiny/influxdb2
+        target: /opt/scrutiny/influxdb
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /run/udev
+        target: /run/udev
+        read_only: true
+        bind:
+          create_host_path: false
     networks:
       - npm_network
 
@@ -289,16 +388,20 @@ services:
     expose:
       - 80 # Web UI (internal, for reverse proxy or internal access)
     environment:
-      - PUID=1000
-      - PGID=1000
-      - DB_CONNECTION=sqlite
-      - APP_KEY=${SPEEDTEST_TRACKER_APP_KEY}
-      - APP_TIMEZONE=Europe/Rome
-      - DISPLAY_TIMEZONE=Europe/Rome
-      - SPEEDTEST_SCHEDULE=*/30 * * * *
-      - PRUNE_RESULTS_OLDER_THAN=0
+      PUID: "1000"
+      PGID: "1000"
+      DB_CONNECTION: "sqlite"
+      APP_KEY: "${SPEEDTEST_TRACKER_APP_KEY}"
+      APP_TIMEZONE: "Europe/Rome"
+      DISPLAY_TIMEZONE: "Europe/Rome"
+      SPEEDTEST_SCHEDULE: "*/30 * * * *"
+      PRUNE_RESULTS_OLDER_THAN: "0"
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/speedtest-tracker:/config
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/speedtest-tracker
+        target: /config
+        bind:
+          create_host_path: false
     networks:
       - npm_network
 
@@ -308,18 +411,22 @@ services:
     restart: unless-stopped
     network_mode: host
     environment:
-      - TZ=Europe/Rome
-      - IFACES=eth0
-      - HOST=0.0.0.0
-      - PORT=8840
-      - TIMEOUT=120
+      TZ: "Europe/Rome"
+      IFACES: "eth0"
+      HOST: "0.0.0.0"
+      PORT: "8840"
+      TIMEOUT: "120"
       # Keep seven days of observation history; old rows are trimmed automatically.
-      - TRIM_HIST=168
-      - SHOUTRRR_URL=
-      - THEME=sand
-      - COLOR=dark
+      TRIM_HIST: "168"
+      SHOUTRRR_URL: ""
+      THEME: "sand"
+      COLOR: "dark"
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/wyl2:/data/WatchYourLAN
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/wyl2
+        target: /data/WatchYourLAN
+        bind:
+          create_host_path: false
     ports:
       - 8840:8840 # Web UI (external mapping)
     expose:
@@ -331,13 +438,18 @@ services:
     restart: unless-stopped
     read_only: true
     environment:
-      - CONTAINERS=1
-      - PING=1
-      - VERSION=1
-      - POST=0
-      - LOG_LEVEL=info
+      CONTAINERS: "1"
+      PING: "1"
+      VERSION: "1"
+      POST: "0"
+      LOG_LEVEL: "info"
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        read_only: true
+        bind:
+          create_host_path: false
     tmpfs:
       - /run
     networks:

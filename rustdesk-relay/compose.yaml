@@ -26,7 +26,11 @@ services:
     image: rustdesk/rustdesk-server:latest
     command: hbbs
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/RustDesk:/root
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/RustDesk
+        target: /root
+        bind:
+          create_host_path: false
     network_mode: host
     expose:
       - 21115 # NAT type test (tcp)
@@ -41,7 +45,11 @@ services:
     image: rustdesk/rustdesk-server:latest
     command: hbbr
     volumes:
-      - ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/RustDesk:/root
+      - type: bind
+        source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/RustDesk
+        target: /root
+        bind:
+          create_host_path: false
     network_mode: host
     expose:
       - 21117 # Relay services (tcp)

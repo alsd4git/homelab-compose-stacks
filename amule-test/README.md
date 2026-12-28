@@ -36,7 +36,7 @@ Key variables:
 
 | Service | Image |
 | --- | --- |
-| aMule | `ngosang/amule` |
+| aMule | `ngosang/amule:latest` |
 | amutorrent | `g0t3nks/amutorrent:latest` |
 
 ## Usage
