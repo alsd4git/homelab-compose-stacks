@@ -50,3 +50,23 @@ migration logs and confirm expected records or scheduled jobs. If checks
 fail, pause further updates. Restore the previous Compose and environment
 with matching images and, where required, a compatible data snapshot.
 Keep the failed state available for diagnosis.
+
+## Reviewing dependency updates
+
+The [Renovate configuration](../renovate.json) requires a Renovate installation
+with access to the repository. It schedules new branches on Mondays from
+04:00 to 06:59 Europe/Rome, limits concurrent PRs to three and leaves merging
+to the maintainer. Approve major upgrades and the qBittorrent/qbit_manage
+pair in the Dependency Dashboard only after checking compatibility.
+
+- Check version variables in both Compose defaults and `.env.example`. Changes
+  to examples do not override existing Portainer variables or private env files.
+- Immich follows the server tag and Immich Share follows the gallery tag.
+  Confirm the matching ML or upload image exists for the host architecture
+  before deploying. Review upstream database and search image requirements
+  separately, including PostgreSQL changes in TimescaleDB tags.
+- Keep rolling tags under image monitoring. Only the services selected in
+  [Automation](../automation/README.md) receive automatic Watchtower updates.
+- Before publishing a deployment change, test one stack in Portainer with a
+  saved rollback configuration. Check its health and proxy route and verify
+  that unrelated services kept their image IDs.

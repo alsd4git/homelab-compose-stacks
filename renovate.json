@@ -1,0 +1,140 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "enabledManagers": [
+    "github-actions",
+    "docker-compose",
+    "custom.regex"
+  ],
+  "timezone": "Europe/Rome",
+  "schedule": [
+    "* 4-6 * * 1"
+  ],
+  "prConcurrentLimit": 3,
+  "automerge": false,
+  "dependencyDashboard": {
+    "enabled": true
+  },
+  "separateMajorMinor": true,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^immich/(?:compose\\.yaml|\\.env\\.example)$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)(?: +image: +[^\\n]*?\\$\\{)?IMMICH_VERSION(?:=|:-)(?<currentValue>[\\w.-]+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "ghcr.io/immich-app/immich-server",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^immich-share/(?:compose\\.yaml|\\.env\\.example)$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)(?: +image: +[^\\n]*?\\$\\{)?IPP_VERSION(?:=|:-)(?<currentValue>[\\w.-]+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "alangrainger/immich-public-proxy",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^karakeep/(?:compose\\.yaml|\\.env\\.example)$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)(?: +image: +[^\\n]*?\\$\\{)?KARAKEEP_VERSION(?:=|:-)(?<currentValue>[\\w.-]+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "ghcr.io/karakeep-app/karakeep",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^forgejo/(?:compose\\.yaml|\\.env\\.example)$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)(?: +image: +[^\\n]*?\\$\\{)?FORGEJO_VERSION(?:=|:-)(?<currentValue>[\\w.-]+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "codeberg.org/forgejo/forgejo",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^forgejo/(?:compose\\.yaml|\\.env\\.example)$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)(?: +image: +[^\\n]*?\\$\\{)?POSTGRES_VERSION(?:=|:-)(?<currentValue>[\\w.-]+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "postgres",
+      "versioningTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^gitlab-runner/(?:compose\\.yaml|\\.env\\.example)$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)(?: +image: +[^\\n]*?\\$\\{)?GITLAB_RUNNER_IMAGE(?:=|:-)gitlab/gitlab-runner:(?<currentValue>[\\w.-]+)"
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "gitlab/gitlab-runner",
+      "versioningTemplate": "regex:^alpine-v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Leave rolling tags to runtime monitoring",
+      "matchManagers": [
+        "docker-compose"
+      ],
+      "matchCurrentValue": "/^(latest(?:-.*)?|main|master-omnibus|release|dev|stable)$/",
+      "enabled": false
+    },
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "matchFileNames": [
+        "immich/**"
+      ],
+      "groupName": "Immich release and dependencies"
+    },
+    {
+      "matchFileNames": [
+        "immich-share/**"
+      ],
+      "groupName": "Immich Share release"
+    },
+    {
+      "matchPackageNames": [
+        "timescale/timescaledb-ha"
+      ],
+      "versioning": "regex:^pg(?<compatibility>\\d+\\.\\d+)-ts(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    },
+    {
+      "matchPackageNames": [
+        "linuxserver/qbittorrent",
+        "ghcr.io/stuffanthings/qbit_manage"
+      ],
+      "groupName": "qBittorrent and qbit_manage",
+      "dependencyDashboardApproval": true
+    },
+    {
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}
