@@ -36,32 +36,22 @@ jobs:
 
   compose-validate:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        stack:
-          - automation
-          - gitlab-runner
-          - immich
-          - infrastructure
-          - karakeep
-          - media
-          - monitoring
-          - paperless-ngx
-          - pihole
-          - rustdesk-relay
-          - utilities
-          - lan-frontends
     steps:
       - uses: actions/checkout@v7
 
-      - name: Validate compose config
+      - name: Validate every public Compose stack
         shell: bash
         run: |
           set -euo pipefail
-          cd "${{ matrix.stack }}"
-          cp .env.example .env
-          if grep -q "stack.env" compose.yaml; then
-            cp .env.example stack.env
-          fi
-          docker compose -f compose.yaml --env-file .env.example config >/dev/null
+          git ls-files --error-unmatch -z -- ':(glob)*/compose.yaml' |
+            while IFS= read -r -d '' compose; do
+              stack=${compose%/compose.yaml}
+              echo "Checking $stack"
+              test -f "$stack/README.md"
+              work=$(mktemp -d)
+              cp "$compose" "$work/compose.yaml"
+              cp "$stack/.env.example" "$work/.env"
+              cp "$work/.env" "$work/stack.env"
+              docker compose --project-directory "$work" --project-name "$stack" \
+                --env-file "$work/.env" -f "$work/compose.yaml" config --quiet
+            done
