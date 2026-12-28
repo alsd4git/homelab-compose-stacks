@@ -318,7 +318,7 @@ services:
       - npm_network
 
   recyclarr:
-    image: ghcr.io/recyclarr/recyclarr:9.0.0
+    image: ghcr.io/recyclarr/recyclarr:9.2.0
     container_name: recyclarr
     user: "1000:1000"
     restart: unless-stopped

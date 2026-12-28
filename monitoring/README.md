@@ -102,7 +102,7 @@ The services on `npm_network` are intended to be reverse-proxied through Nginx P
 | Home Assistant | `linuxserver/homeassistant:latest` |
 | Homebox | `ghcr.io/sysadminsmedia/homebox:latest-rootless` |
 | Homepage | `ghcr.io/gethomepage/homepage:latest` |
-| NetAlertX | `ghcr.io/netalertx/netalertx:latest` |
+| NetAlertX | `ghcr.io/netalertx/netalertx:26.12.0` |
 | Scrutiny | `ghcr.io/analogj/scrutiny:master-omnibus` |
 | Speedtest Tracker | `linuxserver/speedtest-tracker:latest` |
 | WatchYourLAN | `aceberg/watchyourlan:v2` |
