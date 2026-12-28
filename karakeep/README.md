@@ -10,6 +10,10 @@ Bookmarks and media organization stack with a web UI, headless browser automatio
 - **Persistent storage**: application data and search data live in Docker volumes.
 - **Reverse-proxy friendly**: the web service joins `npm_network`.
 
+## Optional OpenID Connect
+
+Register `/api/auth/callback/custom` on the origin configured by `NEXTAUTH_URL`. Set the discovery URL, client ID, secret and display name in the private environment. Keep `DISABLE_SIGNUPS=true` for an existing-users-only instance. Local passwords remain enabled and implicit account linking by email is disabled. Confirm the provider subject is linked to the intended user before relying on SSO.
+
 ## Configuration
 
 ### Environment Variables
