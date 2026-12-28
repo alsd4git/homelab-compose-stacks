@@ -54,7 +54,7 @@ services:
       - paperless_network
 
   webserver:
-    image: ghcr.io/paperless-ngx/paperless-ngx:latest
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.3
     container_name: paperless-ngx
     user: "1000:1000"
     # https://github.com/paperless-ngx/paperless-ngx/blob/main/docker/compose/docker-compose.sqlite-tika.yml

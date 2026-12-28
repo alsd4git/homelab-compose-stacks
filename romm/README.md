@@ -40,11 +40,15 @@ Key variables:
 | Service | Image |
 | --- | --- |
 | RomM | `rommapp/romm:latest` |
-| MariaDB | `mariadb:latest` |
+| MariaDB | `mariadb:13.1.2` |
 
 RomM follows the upstream `latest` tag. Back up its data and review upstream
-release notes before redeploying. MariaDB also follows the `latest` tag used by
-the official example. `MARIADB_AUTO_UPGRADE=1` lets the image entrypoint update
+release notes before redeploying. The [RomM 5.5.2 example](https://github.com/rommapp/romm/blob/5.5.2/examples/docker-compose.example.yml)
+tracks MariaDB `latest`. This stack pins the release used by the
+[development stack](https://github.com/rommapp/romm/blob/5.5.2/docker-compose.yml)
+to keep database upgrades independent of RomM updates. Check the installed
+server version before switching from a floating tag and avoid downgrading an
+existing data directory. `MARIADB_AUTO_UPGRADE=1` lets the image entrypoint update
 MariaDB system tables when the installed server requires it. The entrypoint
 keeps its default system-database backup before an upgrade. This does not
 replace backups of the application database. See the [MariaDB image documentation](https://mariadb.com/docs/server/server-management/automated-mariadb-deployment-and-administration/docker-and-mariadb/mariadb-server-docker-official-image-environment-variables).

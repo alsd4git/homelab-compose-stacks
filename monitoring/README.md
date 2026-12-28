@@ -99,7 +99,7 @@ The services on `npm_network` are intended to be reverse-proxied through Nginx P
 | Dashdot | `mauricenino/dashdot:latest` |
 | Dozzle | `amir20/dozzle:latest` |
 | Glances | `nicolargo/glances:latest-full` |
-| Home Assistant | `linuxserver/homeassistant:latest` |
+| Home Assistant | `linuxserver/homeassistant:2026.12.3` |
 | Homebox | `ghcr.io/sysadminsmedia/homebox:latest-rootless` |
 | Homepage | `ghcr.io/gethomepage/homepage:latest` |
 | NetAlertX | `ghcr.io/netalertx/netalertx:26.12.0` |

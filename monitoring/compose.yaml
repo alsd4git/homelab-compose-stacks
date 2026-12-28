@@ -193,7 +193,7 @@ services:
       - npm_network
 
   homeassistant:
-    image: linuxserver/homeassistant:latest
+    image: linuxserver/homeassistant:2026.12.3
     container_name: homeassistant
     restart: unless-stopped
     network_mode: host

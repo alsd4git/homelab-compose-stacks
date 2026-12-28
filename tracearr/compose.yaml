@@ -2,7 +2,7 @@ name: tracearr
 
 services:
   tracearr:
-    image: ghcr.io/connorgallopo/tracearr:latest
+    image: ghcr.io/connorgallopo/tracearr:3.4.0
     container_name: tracearr
     restart: unless-stopped
     expose:

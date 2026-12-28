@@ -55,7 +55,7 @@ services:
       - npm_network
 
   romm-db:
-    image: mariadb:latest
+    image: mariadb:13.1.2
     container_name: romm-db
     restart: unless-stopped
     environment:

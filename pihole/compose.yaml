@@ -15,7 +15,7 @@ name: pihole
 services:
   dnscrypt-proxy:
     container_name: dnscrypt-proxy
-    image: klutchell/dnscrypt-proxy:latest
+    image: klutchell/dnscrypt-proxy:2.1.22
     restart: unless-stopped
     # Listens on :5053 inside pihole_network and forwards via DoH (HTTPS)
     # to Cloudflare and Quad9. The ISP only sees TLS to those endpoints.
@@ -38,7 +38,7 @@ services:
   pihole:
     container_name: pihole
     hostname: pi.hole-docker
-    image: pihole/pihole:latest
+    image: pihole/pihole:2026.12.0
     # FTL query history exceeds Docker's default 64 MiB shared-memory limit.
     shm_size: "256m"
     depends_on:

@@ -71,7 +71,8 @@ Pi-hole runs with `dnscrypt-proxy` as an internal upstream resolver on the priva
 
 | Service | Image                  |
 | ------- | ---------------------- |
-| Pi-hole | `pihole/pihole:latest` |
+| Pi-hole | `pihole/pihole:2026.12.0` |
+| DNSCrypt Proxy | `klutchell/dnscrypt-proxy:2.1.22` |
 
 ## Usage
 

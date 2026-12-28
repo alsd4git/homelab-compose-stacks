@@ -46,7 +46,7 @@ This stack requires a `.env` file for configuration. A complete and recommended 
 
 | Service   | Image                                        |
 | --------- | -------------------------------------------- |
-| Webserver | `ghcr.io/paperless-ngx/paperless-ngx:latest` |
+| Webserver | `ghcr.io/paperless-ngx/paperless-ngx:3.6.3` |
 | Broker    | `docker.io/valkey/valkey:9-alpine`           |
 | Gotenberg | `docker.io/gotenberg/gotenberg:8.38`         |
 | Tika      | `docker.io/apache/tika:3.3.1.0`              |
