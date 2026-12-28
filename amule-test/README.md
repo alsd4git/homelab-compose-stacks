@@ -29,8 +29,8 @@ Key variables:
 
 | Service | Ports | Access Pattern | Notes |
 | --- | --- | --- | --- |
-| aMule | `4711`, `4712`, `4662`, `4665/udp`, `4672/udp` | host mapped | Web UI, remote GUI, and eD2k transport ports. |
-| amutorrent | `4000` | host mapped | Helper web UI. |
+| aMule | `4662`, `4665/udp`, `4672/udp` | host mapped | eD2k and Kad transport only. |
+| amutorrent | `4000` | internal only | Route through Nginx Proxy Manager on `npm_network`. |
 
 ## Container Images
 
@@ -43,15 +43,22 @@ Key variables:
 
 1. Copy `.env.example` to `.env`.
 2. Set `AMULE_GUI_PWD` and `AMULE_WEBUI_PWD`.
-3. Start the stack:
+3. Check that the external `npm_network` exists and Nginx Proxy Manager is attached.
+4. Start the stack:
 
    ```bash
    docker compose up -d
    ```
 
+5. Configure the aMule client in amutorrent with host `amule`, port `4712` and the GUI password. Both services use the default Compose network.
+6. Set the proxy upstream to `http://amutorrent:4000`, enable WebSockets and
+   enforce HTTPS with a local access list. Verify the UI before retiring any
+   bookmarks that use the old host port.
+
 ## Security Notes
 
-- The exposed ports are direct host mappings, so keep the stack on a trusted network.
+- Keep the aMule web UI (4711) and external connections (4712) off the host. Only publish the three P2P ports.
+- Both containers share the completed downloads directory at `/incoming` with read and write access. Only aMule mounts the temporary download directory.
 - Store passwords in `.env`, not in the compose file.
 
 ## Additional Resources

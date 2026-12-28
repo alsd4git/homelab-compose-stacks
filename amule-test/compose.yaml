@@ -13,6 +13,8 @@ services:
   amule:
     image: ngosang/amule:latest
     container_name: amule
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     environment:
       PUID: "1000"
       PGID: "1000"
@@ -26,8 +28,6 @@ services:
       MOD_FIX_KAD_GRAPH_ENABLED: "true"
       MOD_FIX_KAD_BOOTSTRAP_ENABLED: "true"
     ports:
-      - "4711:4711" # web ui
-      - "4712:4712" # remote gui, webserver, cmd ...
       - "4662:4662" # ed2k tcp
       - "4665:4665/udp" # ed2k global search udp (tcp port +3)
       - "4672:4672/udp" # ed2k udp
@@ -53,14 +53,22 @@ services:
     image: g0t3nks/amutorrent:latest
     user: "1000:1000"
     container_name: amutorrent
-    ports:
-      - "4000:4000"
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+    expose:
+      - "4000"
+    networks:
+      - default
+      - npm_network
     environment:
       NODE_ENV: "production"
       PORT: "4000"
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     volumes:
+      - type: bind
+        source: ${DOCKER_MEDIA_BASEFOLDER:-/opt/docker/media}/downloads/incoming
+        target: /incoming
+        bind:
+          create_host_path: false
       - type: bind
         source: ${DOCKER_DATA_BASEFOLDER:-/opt/docker/data}/amutorrent/logs
         target: /usr/src/app/server/logs
@@ -72,3 +80,7 @@ services:
         bind:
           create_host_path: false
     restart: unless-stopped
+
+networks:
+  npm_network:
+    external: true
