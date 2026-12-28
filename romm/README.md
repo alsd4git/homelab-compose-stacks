@@ -9,6 +9,10 @@ Game library manager with a MariaDB backend and reverse-proxy friendly networkin
 - **Library mounts**: ROMs and BIOS are mounted from a configurable base directory.
 - **Runtime secrets**: database credentials and auth secrets stay in `.env`.
 
+## Optional OpenID Connect
+
+Register the public RomM URL with callback path `/api/oauth/openid`. Set the issuer, client credentials and redirect URI in the private environment before enabling `OIDC_ENABLED`. Password login remains available and OIDC registration stays disabled. On RomM 5.5, matching an existing password account by email alone is insufficient. Verify the issuer and subject mapping before relying on SSO.
+
 ## Configuration
 
 ### Environment Variables
