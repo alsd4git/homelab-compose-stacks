@@ -95,7 +95,7 @@
         widget:
           type: glances
           url: http://glances:61208
-          version: 4
+          version: 5
           metric: cpu
           chart: false
     - Speedtest Tracker:
@@ -323,6 +323,7 @@
         showStats: true
         widget:
           type: romm
+          key: "{{HOMEPAGE_VAR_ROMM_API_KEY}}"
           url: http://romm:8080
           fields:
             - platforms

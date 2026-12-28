@@ -50,6 +50,7 @@ cp .env.example .env
 Optional variables:
 
 - `IMMICH_API_KEY`: Immich API key for the Homepage widget
+- `ROMM_API_KEY`: dedicated RomM client token with only `roms.read` for the Homepage statistics widget
 - `TRACEARR_API_KEY`: Tracearr API key for the Homepage widget
 - `SPEEDTEST_TRACKER_APP_KEY`: Speedtest Tracker app key
 - `SPEEDTEST_TRACKER_API_TOKEN`: Speedtest Tracker API token used by the Homepage widget
