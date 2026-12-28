@@ -53,6 +53,20 @@ Key variables:
    docker compose up -d
    ```
 
+## Automatic updates
+
+Watchtower only updates containers labeled
+`com.centurylinklabs.watchtower.enable: "true"`. The labels in the Compose
+files are the allowlist. Opt in selected media apps, dashboards, utilities
+and LAN frontends. Review database migrations, identity, DNS, storage and
+coupled application versions manually. Diun can still report new images.
+
+When migrating from the default policy, apply the label filter to Watchtower
+first, outside its scheduled run. Automatic updates pause for each service
+until its container has been recreated with the new label. Check the effective
+labels on the host, including any containers managed outside this repository.
+Review the next scheduled report before expanding the list.
+
 ## Security Notes
 
 - All services mount `/var/run/docker.sock`, so deploy only in trusted networks.
@@ -66,4 +80,4 @@ Key variables:
 - [Docker Security Documentation](https://docs.docker.com/engine/security/)
 - [Diun Documentation](https://crazymax.dev/diun/)
 - [Docker Telegram Notifier](https://github.com/luc-ass/docker-telegram-notifier)
-- [Watchtower Documentation](https://containrrr.dev/watchtower/)
+- [Watchtower Documentation](https://watchtower.nickfedor.com/)

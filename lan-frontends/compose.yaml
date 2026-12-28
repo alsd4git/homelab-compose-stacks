@@ -7,6 +7,8 @@ services:
   universo-web:
     image: ghcr.io/alsd4git/universo-gym-client:main
     container_name: universo-web
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     networks:
       - npm_network
@@ -14,6 +16,8 @@ services:
   dovesonole18:
     image: ghcr.io/alsd4git/dovesonole18:main
     container_name: dovesonole18
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     networks:
       - npm_network

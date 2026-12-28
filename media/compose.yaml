@@ -44,6 +44,8 @@ services:
   cinerr:
     image: alexkouzel/cinerr:latest
     container_name: cinerr
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     expose:
       - 8080 # Web UI (internal, for reverse proxy or internal access)
@@ -66,6 +68,8 @@ services:
   medialyze:
     image: ghcr.io/frederikemmer/medialyze:latest
     container_name: medialyze
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     expose:
       - 8080 # Web UI (internal, for reverse proxy or internal access)
@@ -92,6 +96,8 @@ services:
   houndarr:
     image: ghcr.io/av1155/houndarr:latest
     container_name: houndarr
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     expose:
       - 8877 # Web UI/API (internal, for reverse proxy or internal access)
@@ -116,6 +122,8 @@ services:
   byparr:
     image: ghcr.io/thephaseless/byparr:latest
     container_name: byparr
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     shm_size: 512mb
     pids_limit: 512
@@ -132,6 +140,8 @@ services:
   jellyfin:
     image: linuxserver/jellyfin:latest
     container_name: jellyfin
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     expose:
       - 8096 # rimossi 8920 (HTTPS off) e 7359/udp (broadcast non passa il bridge)
@@ -173,6 +183,8 @@ services:
   seerr:
     image: ghcr.io/seerr-team/seerr:latest
     container_name: seerr
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     # Disabled: Use reverse proxy instead (port is exposed below)
     # ports:
@@ -196,6 +208,8 @@ services:
   prowlarr:
     image: linuxserver/prowlarr:latest
     container_name: prowlarr
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     dns:
       - 10.250.250.10 # Pi-hole on pihole_network for per-container query attribution
@@ -309,6 +323,8 @@ services:
   radarr:
     image: linuxserver/radarr:latest
     container_name: radarr
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     expose:
       - 7878 # Web UI/API (internal, for reverse proxy or internal access)
@@ -334,6 +350,8 @@ services:
   sonarr:
     image: linuxserver/sonarr:latest
     container_name: sonarr
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     expose:
       - 8989 # Web UI/API (internal, for reverse proxy or internal access)

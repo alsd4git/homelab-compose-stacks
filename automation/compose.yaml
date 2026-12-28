@@ -102,10 +102,10 @@ services:
           create_host_path: false
     environment:
       TZ: Europe/Rome
+      WATCHTOWER_LABEL_ENABLE: "true"
       WATCHTOWER_CLEANUP: "true"
       WATCHTOWER_NOTIFICATION_REPORT: "true"
       WATCHTOWER_SCHEDULE: "0 0 13 * * 1,3,5"
-      #WATCHTOWER_RUN_ONCE: "true" #per testing, lancia una volta e si chiude
       WATCHTOWER_NOTIFICATION_URL: |
         telegram://${TELEGRAM_BOT_TOKEN}@telegram/?channels=${TELEGRAM_CHAT_ID}&parsemode=html&preview=false
       WATCHTOWER_NOTIFICATION_TEMPLATE: |

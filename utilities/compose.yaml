@@ -24,6 +24,8 @@ services:
   convertx:
     image: ghcr.io/c4illin/convertx:latest
     container_name: convertx
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     expose:
       - 3000 # Web UI (internal, for reverse proxy or internal access)
@@ -44,6 +46,8 @@ services:
   cup:
     image: ghcr.io/sergi0g/cup:latest
     container_name: cup
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     command: -c /config/cup.json serve -p 8000
     depends_on:
@@ -166,6 +170,8 @@ services:
   upsnap:
     image: ghcr.io/seriousm4x/upsnap:latest
     container_name: upsnap
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     network_mode: host
     environment:

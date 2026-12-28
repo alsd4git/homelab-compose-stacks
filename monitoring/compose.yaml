@@ -47,6 +47,8 @@ services:
   beszel:
     image: henrygd/beszel:latest
     container_name: beszel
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     expose:
       - 8090 # Web interface (internal, for reverse proxy or internal access)
@@ -69,6 +71,8 @@ services:
   beszel-agent:
     image: henrygd/beszel-agent:latest
     container_name: beszel-agent
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     network_mode: host
     volumes:
@@ -99,6 +103,8 @@ services:
   dashdot:
     image: mauricenino/dashdot:latest
     container_name: dashdot
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     privileged: true
     expose:
@@ -128,6 +134,8 @@ services:
   dozzle:
     image: amir20/dozzle:latest
     container_name: dozzle
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     expose:
       - 8080 # Web UI (internal, for reverse proxy or internal access)
@@ -146,6 +154,8 @@ services:
   glances:
     image: nicolargo/glances:latest-full
     container_name: glances
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     hostname: glances
     restart: unless-stopped
     expose:
@@ -227,6 +237,8 @@ services:
   homepage:
     image: ghcr.io/gethomepage/homepage:latest
     container_name: homepage
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     depends_on:
       - homepage-socket-proxy
@@ -384,6 +396,8 @@ services:
   speedtest-tracker:
     image: linuxserver/speedtest-tracker:latest
     container_name: speedtest-tracker
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
     restart: unless-stopped
     expose:
       - 80 # Web UI (internal, for reverse proxy or internal access)
