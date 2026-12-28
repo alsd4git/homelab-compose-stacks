@@ -55,13 +55,14 @@ Keep the failed state available for diagnosis.
 
 The [Renovate configuration](../renovate.json) requires a Renovate installation
 with access to the repository. It schedules new branches on Mondays from
-04:00 to 06:59 Europe/Rome, limits concurrent PRs to three and leaves merging
-to the maintainer. Approve major upgrades and the qBittorrent/qbit_manage
+04:00 to 06:59 Europe/Rome, sets no hourly or concurrent PR cap and leaves
+merging to the maintainer. Approve major upgrades and the qBittorrent/qbit_manage
 pair in the Dependency Dashboard only after checking compatibility.
 
 - Check version variables in both Compose defaults and `.env.example`. Changes
   to examples do not override existing Portainer variables or private env files.
-- Immich follows the server tag and Immich Share follows the gallery tag.
+- Immich stays on the v3 server line until the v4 migration is reviewed.
+  Immich Share follows the independent gallery release line.
   Confirm the matching ML or upload image exists for the host architecture
   before deploying. Review upstream database and search image requirements
   separately, including PostgreSQL changes in TimescaleDB tags.

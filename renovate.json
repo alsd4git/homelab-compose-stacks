@@ -9,7 +9,8 @@
   "schedule": [
     "* 4-6 * * 1"
   ],
-  "prConcurrentLimit": 3,
+  "prConcurrentLimit": 0,
+  "prHourlyLimit": 0,
   "automerge": false,
   "dependencyDashboard": {
     "enabled": true
@@ -109,6 +110,14 @@
         "immich/**"
       ],
       "groupName": "Immich release and dependencies"
+    },
+    {
+      "description": "Stay on Immich server v3 while evaluating v4 separately",
+      "matchPackageNames": [
+        "ghcr.io/immich-app/immich-server",
+        "ghcr.io/immich-app/immich-machine-learning"
+      ],
+      "allowedVersions": "/^v3[.]/"
     },
     {
       "matchFileNames": [
